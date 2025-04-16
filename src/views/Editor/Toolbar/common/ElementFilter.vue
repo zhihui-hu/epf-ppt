@@ -12,7 +12,7 @@
     <template v-if="hasFilters">
       <div class="presets">
         <div class="preset-item" v-for="(item, index) in presetFilters" :key="index" @click="applyPresetFilters(item.values)">
-          <img :src="handleImageElement.src" alt="" :style="{ filter: filters2Style(item.values) }">
+          <img  :src="handleImageElement.src" alt="" :style="{ filter: filters2Style(item.values) }">
           <span class="preset-label">{{ item.label }}</span>
         </div>
       </div>

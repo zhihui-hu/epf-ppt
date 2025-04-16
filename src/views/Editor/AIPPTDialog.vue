@@ -55,7 +55,8 @@
           :key="template.id" 
           @click="selectedTemplate = template.id"
         >
-          <img :src="template.cover" :alt="template.name">
+          <img       
+          :src="template.cover" :alt="template.name">
         </div>
       </div>
       <div class="btns">

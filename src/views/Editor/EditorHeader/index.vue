@@ -1,8 +1,18 @@
 <template>
   <div class="editor-header">
+    <div class="thumbnails-view" v-show="false">
+      <div class="thumbnails" ref="pdfThumbnailsRef">
+        <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
+          v-for="(slide, index) in slides" :key="slide.id" :slide="slide" :size="1600" />
+      </div>
+    </div>
+    <div class="thumbnails-view" v-show="false">
+      <div class="thumbnails" ref="pdfThumbnailsEnRef">
+        <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
+          v-for="(slide, index) in enSlides" :key="slide.id" :slide="slide" :size="1600" />
+      </div>
+    </div>
     <div class="left">
-
-
       <Popover trigger="click" placement="bottom-start" v-model:value="mainMenuVisible">
         <template #content>
           <!-- <PopoverMenuItem @click="openAIPPTDialog(); mainMenuVisible = false">AI 生成 PPT</PopoverMenuItem> -->
@@ -20,10 +30,12 @@
           </FileInput> -->
           <PopoverMenuItem @click="setDialogForExport('pptx')">{{ $t('editor.file.export') }}</PopoverMenuItem>
           <!-- <PopoverMenuItem @click="resetSlides(); mainMenuVisible = false">重置幻灯片</PopoverMenuItem> -->
-          <PopoverMenuItem @click="openMarkupPanel(); mainMenuVisible = false">{{ $t('editor.panels.markup') }}</PopoverMenuItem>
+          <PopoverMenuItem @click="openMarkupPanel(); mainMenuVisible = false">{{ $t('editor.panels.markup') }}
+          </PopoverMenuItem>
           <!-- <PopoverMenuItem @click="goLink('https:///issues')">意见反馈</PopoverMenuItem> -->
           <!-- <PopoverMenuItem @click="goLink('https:///blob/master/doc/Q&A.md')">常见问题</PopoverMenuItem> -->
-          <PopoverMenuItem @click="mainMenuVisible = false; hotkeyDrawerVisible = true">{{ $t('editor.help.help') }}</PopoverMenuItem>
+          <PopoverMenuItem @click="mainMenuVisible = false; hotkeyDrawerVisible = true">{{ $t('editor.help.help') }}
+          </PopoverMenuItem>
         </template>
         <div class="menu-item">
           <IconHamburgerButton class="icon" />
@@ -62,16 +74,13 @@
           </div>
         </Popover>
       </div>
+
       <div class="">
         <ButtonGroup class="row" size="small">
-          <Button size="small" @click="handleChangePPT('en-US')" 
-          :checked="i18n.global.locale === 'en-US'"
-            style="flex: 1;">
+          <Button size="small" @click="handleChangePPT('en-US')" :checked="locale === 'en-US'">
             EN
           </Button>
-          <Button size="small" @click="handleChangePPT('zh-CN')" 
-          :checked="i18n.global.locale === 'zh-CN'"
-            tyle="flex: 1;">
+          <Button size="small" @click="handleChangePPT('zh-CN')" :checked="locale === 'zh-CN'">
             中
           </Button>
         </ButtonGroup>
@@ -80,10 +89,10 @@
       <!-- <div class="menu-item" v-tooltip="'AI生成PPT'" @click="openAIPPTDialog(); mainMenuVisible = false">
         <span class="text ai">AI</span>
       </div> -->
-      <Button size="small" @click="setDialogForExport('pptx')" checked tyle="flex: 1;">
+      <Button size="small" @click="setDialogForExport('pptx')" tyle="flex: 1;">
         {{ $t('editor.file.export') }}
       </Button>
-      <Button size="small" @click="handleSaveReport" checked tyle="flex: 1;">
+      <Button size="small" @click="handleSaveReport" tyle="flex: 1;">
         {{ $t('editor.file.save') }}
       </Button>
       <!-- <a class="github-link" v-tooltip="'Copyright © 2020-PRESENT '" href="https://" target="_blank">
@@ -93,21 +102,23 @@
 
     <Drawer :width="320" v-model:visible="hotkeyDrawerVisible" placement="right">
       <HotkeyDoc />
-      <template v-slot:title>快捷操作</template>
+      <template v-slot:title>{{ $t('editor.help.help') }}</template>
     </Drawer>
+
 
     <FullscreenSpin :loading="exporting" :tip="$t('common.loading')" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { nextTick, ref, onMounted, onUnmounted } from 'vue'
+import { nextTick, ref, onMounted, onUnmounted, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import useScreening from '@/hooks/useScreening'
 import useImport from '@/hooks/useImport'
 import useSlideHandler from '@/hooks/useSlideHandler'
 import type { DialogForExportTypes } from '@/types/export'
+import { generatePDF } from '@/utils/print'
 
 import HotkeyDoc from './HotkeyDoc.vue'
 import FileInput from '@/components/FileInput.vue'
@@ -118,53 +129,127 @@ import Popover from '@/components/Popover.vue'
 import PopoverMenuItem from '@/components/PopoverMenuItem.vue'
 import Button from '@/components/Button.vue'
 import ButtonGroup from '@/components/ButtonGroup.vue'
-import {ChangeLanguage} from '@/i18n'
-import i18n from '@/i18n'
+import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
+import { useI18n } from 'vue-i18n';
 
+const { locale } = useI18n();
 const mainStore = useMainStore()
 const slidesStore = useSlidesStore()
-const { title } = storeToRefs(slidesStore)
+const { slides, viewportRatio, title, viewportSize, theme } = storeToRefs(slidesStore)
 const { enterScreening, enterScreeningFromStart } = useScreening()
 const { importSpecificFile, importPPTXFile, exporting } = useImport()
 const { resetSlides } = useSlideHandler()
+
 
 const mainMenuVisible = ref(false)
 const hotkeyDrawerVisible = ref(false)
 const editingTitle = ref(false)
 const titleInputRef = ref<InstanceType<typeof Input>>()
 const titleValue = ref('')
+const report = ref<any>()
+const pdfThumbnailsRef = ref<HTMLDivElement>()
+const pdfThumbnailsEnRef = ref<HTMLDivElement>()
+const enSlides = ref([])
 
-onMounted(() => {
+onMounted(() => nextTick(init))
+const currentJSON = computed(() => {
+  return {
+    title: title.value,
+    width: viewportSize.value,
+    height: viewportSize.value * viewportRatio.value,
+    theme: theme.value,
+    slides: slides.value,
+  }
+})
+const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
-    const data = JSON.parse((params.get('data')))
-    slidesStore.setTitle(data.title)
-    slidesStore.setSlides(data.slides)
-    console.log(data)
+    const dataParams = JSON.parse((params.get('data')))
     const lang = params.get('lang')
-    ChangeLanguage(lang)
+    locale.value = lang
+    report.value = dataParams
+    setCurrentPPT(lang)
   } catch (error) {
     console.log(error)
   }
-  window.addEventListener('message', (event) => {
-    console.log("接受到事件", event.data)
+}
+const setCurrentPPT = (lang: string) => {
+  const data = lang === 'en-US' ? report.value.reportUs : report.value.report
+  if (data) {
+    slidesStore.setTitle(data.title)
+    slidesStore.setSlides(data.slides)
+  }
+}
+
+const handleSaveReport = async () => {
+  exporting.value = true
+
+  try {
+    // 保存当前状态到report对象
+    const json = JSON.parse(JSON.stringify(currentJSON.value))
+    if (locale.value === 'zh-CN') {
+      report.value.report = json
+    } else {
+      report.value.reportUs = json
+    }
+
+    // 准备英文版本的数据
+    if (locale.value === 'zh-CN' && report.value.reportUs) {
+      enSlides.value = report.value.reportUs.slides
+    } else if (locale.value === 'en-US' && report.value.report) {
+      enSlides.value = report.value.report.slides
+    }
+
+    await nextTick()
+
+    const pageSize = {
+      width: 1600,
+      height: 1600 * viewportRatio.value,
+      margin: 50,
+    }
+
+    // 生成中文版本PDF
+    let zhPDFBlob: Blob | null = null
+    if (pdfThumbnailsRef.value) {
+      zhPDFBlob = await generatePDF(pdfThumbnailsRef.value, pageSize)
+    }
+
+    // 生成英文版本PDF
+    let enPDFBlob: Blob | null = null
+    if (pdfThumbnailsEnRef.value && enSlides.value.length > 0) {
+      enPDFBlob = await generatePDF(pdfThumbnailsEnRef.value, pageSize)
+    }
+
+    // 发送数据到父组件
     window.parent.postMessage({
-      type: 'iframeResponse',
-      data: 'Hello from iframe'
+      type: '_ppt_save_post',
+      data: JSON.stringify({
+        report: report.value,
+        pdfs: {
+          zh: zhPDFBlob,
+          en: enPDFBlob
+        }
+      })
     }, '*')
-  });
-})
-const handleSaveReport = ()=>{
-  
+
+  } catch (error) {
+    console.error('生成PDF失败:', error)
+  } finally {
+    exporting.value = false
+  }
 }
 onUnmounted(() => {
   window.removeEventListener('message', () => { })
 })
-const handleChangePPT = (type: 'en' | 'zh') => {
-  window.parent.postMessage({
-    type: '_ppt_change_language',
-    data: type
-  }, '*')
+const handleChangePPT = (type: string) => {
+  const json = JSON.parse(JSON.stringify(currentJSON.value))
+  if (locale.value === 'zh-CN') {
+    report.value.report = json
+  } else {
+    report.value.reportUs = json
+  }
+  locale.value = type
+  setCurrentPPT(type)
 }
 const handleBack = () => {
   window.parent.postMessage({
@@ -209,6 +294,9 @@ const openAIPPTDialog = () => {
   display: flex;
   justify-content: space-between;
   padding: 0 5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 100;
 }
 
 .left,
@@ -312,5 +400,31 @@ const openAIPPTDialog = () => {
 .github-link {
   display: inline-block;
   height: 30px;
+}
+
+.thumbnails-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+  }
+}
+
+.thumbnail {
+  &.break-page {
+    break-after: page;
+  }
 }
 </style>
