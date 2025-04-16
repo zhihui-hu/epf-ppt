@@ -2,13 +2,7 @@
     <img src='/public/icons/android-chrome-192x192.png' />
 </p>
 
-<p align="center">
-    <a href="https://www./stargazers" target="_black"><img src="https://img.shields.io/github/stars/pipipi-pikachu/PPT?logo=github" alt="stars" /></a>
-    <a href="https://www./network/members" target="_black"><img src="https://img.shields.io/github/forks/pipipi-pikachu/PPT?logo=github" alt="forks" /></a>
-    <a href="https://www./blob/master/LICENSE" target="_black"><img src="https://img.shields.io/github/license/pipipi-pikachu/PPT?color=%232DCE89&logo=github" alt="license" /></a>
-    <a href="https://www.typescriptlang.org" target="_black"><img src="https://img.shields.io/badge/language-TypeScript-blue.svg" alt="language"></a>
-    <a href="https:///issues" target="_black"><img src="https://img.shields.io/github/issues-closed/pipipi-pikachu/PPT.svg" alt="issue"></a>
-</p>
+
 
 [简体中文](README_zh.md) | English
 
