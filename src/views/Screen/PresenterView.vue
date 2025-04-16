@@ -125,7 +125,7 @@ const { fullscreenState, manualExitFullscreen } = useFullscreen()
 
 const remarkFontSize = ref(16)
 const currentSlideRemark = computed(() => {
-  if (!currentSlide.value.remark) return ''
+  if (!currentSlide.value?.remark) return ''
   return parseText2Paragraphs(currentSlide.value.remark)
 })
 

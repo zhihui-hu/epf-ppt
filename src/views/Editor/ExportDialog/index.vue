@@ -36,10 +36,10 @@ const { dialogForExport } = storeToRefs(mainStore)
 const setDialogForExport = mainStore.setDialogForExport
 
 const tabs: TabItem[] = [
-  { key: 'pptist', label: '导出 pptist 文件' },
+  // { key: 'PPT', label: '导出 PPT 文件' },
   { key: 'pptx', label: '导出 PPTX' },
   { key: 'image', label: '导出图片' },
-  { key: 'json', label: '导出 JSON' },
+  // { key: 'json', label: '导出 JSON' },
   { key: 'pdf', label: '打印 / 导出 PDF' },
 ]
 
@@ -49,7 +49,7 @@ const currentDialogComponent = computed<unknown>(() => {
     'json': ExportJSON,
     'pdf': ExportPDF,
     'pptx': ExportPPTX,
-    'pptist': ExportSpecificFile,
+    'PPT': ExportSpecificFile,
   }
   if (dialogForExport.value) return dialogMap[dialogForExport.value] || null
   return null

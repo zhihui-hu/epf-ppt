@@ -1,8 +1,8 @@
 <template>
-  <div class="pptist-editor">
+  <div class="PPT-editor">
     <EditorHeader class="layout-header" />
     <div class="layout-content">
-      <Thumbnails class="layout-content-left" />
+      <Thumbnails class="layout-content-left" :title="$t('editor.panels.thumbnails')" />
       <div class="layout-content-center">
         <CanvasTool class="center-top" />
         <Canvas class="center-body" :style="{ height: `calc(100% - ${remarkHeight + 40}px)` }" />
@@ -10,20 +10,22 @@
           class="center-bottom" 
           v-model:height="remarkHeight" 
           :style="{ height: `${remarkHeight}px` }"
+          :title="$t('editor.panels.remark')"
         />
       </div>
-      <Toolbar class="layout-content-right" />
+      <Toolbar class="layout-content-right" :title="$t('editor.panels.toolbar')" />
     </div>
   </div>
 
-  <SelectPanel v-if="showSelectPanel" />
-  <SearchPanel v-if="showSearchPanel" />
-  <NotesPanel v-if="showNotesPanel" />
-  <MarkupPanel v-if="showMarkupPanel" />
+  <SelectPanel v-if="showSelectPanel" :title="$t('editor.panels.select')" />
+  <SearchPanel v-if="showSearchPanel" :title="$t('editor.panels.search')" />
+  <NotesPanel v-if="showNotesPanel" :title="$t('editor.panels.notes')" />
+  <MarkupPanel v-if="showMarkupPanel" :title="$t('editor.panels.markup')" />
 
   <Modal
     :visible="!!dialogForExport" 
     :width="680"
+    :title="$t('editor.export.title')"
     @closed="closeExportDialog()"
   >
     <ExportDialog />
@@ -34,6 +36,7 @@
     :width="680"
     :closeOnClickMask="false"
     :closeOnEsc="false"
+    :title="$t('editor.ai.title')"
     closeButton
     @closed="closeAIPPTDialog()"
   >
@@ -74,7 +77,7 @@ usePasteEvent()
 </script>
 
 <style lang="scss" scoped>
-.pptist-editor {
+.PPT-editor {
   height: 100%;
 }
 .layout-header {

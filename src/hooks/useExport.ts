@@ -61,10 +61,10 @@ export default () => {
     }, 200)
   }
   
-  // 导出pptist文件（特有 .pptist 后缀文件）
+  // 导出PPT文件（特有 .PPT 后缀文件）
   const exportSpecificFile = (_slides: Slide[]) => {
     const blob = new Blob([encrypt(JSON.stringify(_slides))], { type: '' })
-    saveAs(blob, `${title.value}.pptist`)
+    saveAs(blob, `${title.value}.PPT`)
   }
   
   // 导出JSON文件
@@ -403,7 +403,7 @@ export default () => {
     if (masterOverwrite) {
       const { color: bgColor, alpha: bgAlpha } = formatColor(theme.value.backgroundColor)
       pptx.defineSlideMaster({
-        title: 'PPTIST_MASTER',
+        title: 'PPT_MASTER',
         background: { color: bgColor, transparency: (1 - bgAlpha) * 100 },
       })
     }

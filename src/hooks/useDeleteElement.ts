@@ -31,7 +31,7 @@ export default () => {
 
   // 删除内面内全部元素(无论是否选中)
   const deleteAllElements = () => {
-    if (!currentSlide.value.elements.length) return
+    if (!currentSlide.value?.elements.length) return
     mainStore.setActiveElementIdList([])
     slidesStore.updateSlide({ elements: [] })
     addHistorySnapshot()

@@ -112,7 +112,7 @@ export default () => {
   }
 
   const tabActiveElement = () => {
-    if (!currentSlide.value.elements.length) return
+    if (!currentSlide.value?.elements.length) return
     if (!handleElementId.value) {
       const firstElement = currentSlide.value.elements[0]
       mainStore.setActiveElementIdList([firstElement.id])

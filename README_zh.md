@@ -1,10 +1,10 @@
 简体中文 | [English](README.md)
 
 
-# 🎨 PPTist
+# 🎨 PPT
 > PowerPoint-ist（/'pauəpɔintist/），一个基于 Web 的在线演示文稿（幻灯片）应用，还原了大部分 Office PowerPoint 常用功能，支持 文字、图片、形状、线条、图表、表格、视频、音频、公式 几种最常用的元素类型，可以在 Web 浏览器中编辑/演示幻灯片。
 
-<b>在线体验地址👉：[https://pipipi-pikachu.github.io/PPTist/](https://pipipi-pikachu.github.io/PPTist/)</b>
+<b>在线体验地址👉：[https:///PPT/](https:///PPT/)</b>
 
 # ✨ 项目特色
 1. 易开发：基于 Vue3.x + TypeScript 构建，不依赖UI组件库，尽量避免第三方组件，样式定制更轻松、功能扩展更方便。
@@ -34,7 +34,7 @@ npm run dev
 - 快捷键
 - 右键菜单
 - 导出本地文件（PPTX、JSON、图片、PDF）
-- 导入导出特有 .pptist 文件
+- 导入导出特有 .PPT 文件
 - 打印
 - AI生成PPT
 ### 幻灯片页面编辑
@@ -174,9 +174,9 @@ npm run dev
 
 
 # 🧮 商业用途
-- 本项目禁止闭源商用，如果你希望将PPTist用于商业项目盈利，请尊重开源，**严格遵循 [AGPL-3.0 协议](https://www.gnu.org/licenses/agpl-3.0.html)**，回馈开源社区；
+- 本项目禁止闭源商用，如果你希望将PPT用于商业项目盈利，请尊重开源，**严格遵循 [AGPL-3.0 协议](https://www.gnu.org/licenses/agpl-3.0.html)**，回馈开源社区；
 - 如果你因为任何原因，必须要闭源商用，无法执行 AGPL-3.0 协议，可以选择：
-    1. 使用早期的 Apache 2.0 协议版本 [（该版本最后更新时间为2022年5月，目前已停止维护，点击此处可下载代码）](https://github.com/pipipi-pikachu/PPTist/archive/f1a35bb8e045124e37dcafd6acbf40b4531b69aa.zip)；
+    1. 使用早期的 Apache 2.0 协议版本 [（该版本最后更新时间为2022年5月，目前已停止维护，点击此处可下载代码）](https:///archive/f1a35bb8e045124e37dcafd6acbf40b4531b69aa.zip)；
     2. 成为项目的重要贡献者（先违反协议后再成为贡献者不在此项范围），包括：
         - 你的代码被本项目作为依赖引用，包括：npm安装、script/style等文件引用、代码片段引用（引用处会注明）；
         - 你给本项目提交过重要的 PR 并且被合并（由作者主观判断）；
@@ -189,7 +189,7 @@ npm run dev
     - 独立商业授权的意思是：单独授权您将代码用于商业行为，且不必执行 AGPL-3.0 协议；
     - 仅授权，不存在其他“高级版本/付费版本”、不提供任何在线服务、不提供技术支持和定制开发、不提供更多模板、更无法提供可直接交付的产品；
     - 如有需要，授权后可提供AIPPT相关后台逻辑和当前模板数据（但都非常简单，无任何核心逻辑，建议自己实现）；
-    - 请务必提前做好调研，判断PPTist是否符合需求（无论功能还是开发）；
+    - 请务必提前做好调研，判断PPT是否符合需求（无论功能还是开发）；
     - 开票仅支持以个人身份开具的电子普票，如介意请考虑慎重考虑；
     - 作者是异步沟通爱好者，非必要不加微信，有疑问请邮件联系，谢谢理解。
 
@@ -206,5 +206,5 @@ npm run dev
 详细协议内容见官方文档：[AGPL-3.0 协议](https://www.gnu.org/licenses/agpl-3.0.html)
 
 ## 问题反馈
-- 提需求/报bug/询问技术方案等请在 [Issues](https://github.com/pipipi-pikachu/PPTist/issues) 中进行，而不是邮件；
-- 确保问题的内容不是 [Issues](https://github.com/pipipi-pikachu/PPTist/issues)（特别是置顶 Issues）和 [常见问题](/doc/Q&A.md) 中已经存在的。
+- 提需求/报bug/询问技术方案等请在 [Issues](https:///issues) 中进行，而不是邮件；
+- 确保问题的内容不是 [Issues](https:///issues)（特别是置顶 Issues）和 [常见问题](/doc/Q&A.md) 中已经存在的。

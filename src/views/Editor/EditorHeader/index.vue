@@ -1,87 +1,107 @@
 <template>
   <div class="editor-header">
     <div class="left">
+
+
       <Popover trigger="click" placement="bottom-start" v-model:value="mainMenuVisible">
         <template #content>
-          <PopoverMenuItem @click="openAIPPTDialog(); mainMenuVisible = false">AI 生成 PPT</PopoverMenuItem>
-          <FileInput accept="application/vnd.openxmlformats-officedocument.presentationml.presentation"  @change="files => {
+          <!-- <PopoverMenuItem @click="openAIPPTDialog(); mainMenuVisible = false">AI 生成 PPT</PopoverMenuItem> -->
+          <FileInput accept="application/vnd.openxmlformats-officedocument.presentationml.presentation" @change="files => {
             importPPTXFile(files)
             mainMenuVisible = false
           }">
-            <PopoverMenuItem>导入 pptx 文件（测试版）</PopoverMenuItem>
+            <PopoverMenuItem>{{ $t('editor.file.import') }} pptx</PopoverMenuItem>
           </FileInput>
-          <FileInput accept=".pptist"  @change="files => {
+          <!-- <FileInput accept=".PPT" @change="files => {
             importSpecificFile(files)
             mainMenuVisible = false
           }">
-            <PopoverMenuItem>导入 pptist 文件</PopoverMenuItem>
-          </FileInput>
-          <PopoverMenuItem @click="setDialogForExport('pptx')">导出文件</PopoverMenuItem>
-          <PopoverMenuItem @click="resetSlides(); mainMenuVisible = false">重置幻灯片</PopoverMenuItem>
-          <PopoverMenuItem @click="openMarkupPanel(); mainMenuVisible = false">幻灯片类型标注</PopoverMenuItem>
-          <PopoverMenuItem @click="goLink('https://github.com/pipipi-pikachu/PPTist/issues')">意见反馈</PopoverMenuItem>
-          <PopoverMenuItem @click="goLink('https://github.com/pipipi-pikachu/PPTist/blob/master/doc/Q&A.md')">常见问题</PopoverMenuItem>
-          <PopoverMenuItem @click="mainMenuVisible = false; hotkeyDrawerVisible = true">快捷操作</PopoverMenuItem>
+            <PopoverMenuItem>导入 PPT 文件</PopoverMenuItem>
+          </FileInput> -->
+          <PopoverMenuItem @click="setDialogForExport('pptx')">{{ $t('editor.file.export') }}</PopoverMenuItem>
+          <!-- <PopoverMenuItem @click="resetSlides(); mainMenuVisible = false">重置幻灯片</PopoverMenuItem> -->
+          <PopoverMenuItem @click="openMarkupPanel(); mainMenuVisible = false">{{ $t('editor.panels.markup') }}</PopoverMenuItem>
+          <!-- <PopoverMenuItem @click="goLink('https:///issues')">意见反馈</PopoverMenuItem> -->
+          <!-- <PopoverMenuItem @click="goLink('https:///blob/master/doc/Q&A.md')">常见问题</PopoverMenuItem> -->
+          <PopoverMenuItem @click="mainMenuVisible = false; hotkeyDrawerVisible = true">{{ $t('editor.help.help') }}</PopoverMenuItem>
         </template>
-        <div class="menu-item"><IconHamburgerButton class="icon" /></div>
+        <div class="menu-item">
+          <IconHamburgerButton class="icon" />
+        </div>
       </Popover>
 
+
       <div class="title">
-        <Input 
-          class="title-input" 
-          ref="titleInputRef"
-          v-model:value="titleValue" 
-          @blur="handleUpdateTitle()" 
-          v-if="editingTitle" 
-        ></Input>
-        <div 
-          class="title-text"
-          @click="startEditTitle()"
-          :title="title"
-          v-else
-        >{{ title }}</div>
+        <Input class="title-input" ref="titleInputRef" v-model:value="titleValue" @blur="handleUpdateTitle()"
+          v-if="editingTitle"></Input>
+        <div class="title-text" @click="startEditTitle()" :title="title" v-else>{{ title }}</div>
       </div>
+      <div class="title" @click="handleBack">
+        <div class="title-text">
+          <IconLeft class="icon" />
+          {{ $t('common.back') }}
+        </div>
+      </div>
+
+
     </div>
 
     <div class="right">
       <div class="group-menu-item">
-        <div class="menu-item" v-tooltip="'幻灯片放映（F5）'" @click="enterScreening()">
+        <div class="menu-item" v-tooltip="$t('screen.controls.next')" @click="enterScreening()">
           <IconPpt class="icon" />
         </div>
         <Popover trigger="click" center>
           <template #content>
-            <PopoverMenuItem @click="enterScreeningFromStart()">从头开始</PopoverMenuItem>
-            <PopoverMenuItem @click="enterScreening()">从当前页开始</PopoverMenuItem>
+            <PopoverMenuItem @click="enterScreeningFromStart()"> {{ $t('screen.controls.first') }}</PopoverMenuItem>
+            <PopoverMenuItem @click="enterScreening()">{{ $t('screen.controls.next') }}
+            </PopoverMenuItem>
           </template>
-          <div class="arrow-btn"><IconDown class="arrow" /></div>
+          <div class="arrow-btn">
+            <IconDown class="arrow" />
+          </div>
         </Popover>
       </div>
-      <div class="menu-item" v-tooltip="'AI生成PPT'" @click="openAIPPTDialog(); mainMenuVisible = false">
+      <div class="">
+        <ButtonGroup class="row" size="small">
+          <Button size="small" @click="handleChangePPT('en-US')" 
+          :checked="i18n.global.locale === 'en-US'"
+            style="flex: 1;">
+            EN
+          </Button>
+          <Button size="small" @click="handleChangePPT('zh-CN')" 
+          :checked="i18n.global.locale === 'zh-CN'"
+            tyle="flex: 1;">
+            中
+          </Button>
+        </ButtonGroup>
+      </div>
+
+      <!-- <div class="menu-item" v-tooltip="'AI生成PPT'" @click="openAIPPTDialog(); mainMenuVisible = false">
         <span class="text ai">AI</span>
-      </div>
-      <div class="menu-item" v-tooltip="'导出'" @click="setDialogForExport('pptx')">
-        <IconDownload class="icon" />
-      </div>
-      <a class="github-link" v-tooltip="'Copyright © 2020-PRESENT pipipi-pikachu'" href="https://github.com/pipipi-pikachu/PPTist" target="_blank">
+      </div> -->
+      <Button size="small" @click="setDialogForExport('pptx')" checked tyle="flex: 1;">
+        {{ $t('editor.file.export') }}
+      </Button>
+      <Button size="small" @click="handleSaveReport" checked tyle="flex: 1;">
+        {{ $t('editor.file.save') }}
+      </Button>
+      <!-- <a class="github-link" v-tooltip="'Copyright © 2020-PRESENT pipipi-pikachu'" href="https://" target="_blank">
         <div class="menu-item"><IconGithub class="icon" /></div>
-      </a>
+      </a> -->
     </div>
 
-    <Drawer
-      :width="320"
-      v-model:visible="hotkeyDrawerVisible"
-      placement="right"
-    >
+    <Drawer :width="320" v-model:visible="hotkeyDrawerVisible" placement="right">
       <HotkeyDoc />
       <template v-slot:title>快捷操作</template>
     </Drawer>
 
-    <FullscreenSpin :loading="exporting" tip="正在导入..." />
+    <FullscreenSpin :loading="exporting" :tip="$t('common.loading')" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { nextTick, ref } from 'vue'
+import { nextTick, ref, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import useScreening from '@/hooks/useScreening'
@@ -96,6 +116,10 @@ import Drawer from '@/components/Drawer.vue'
 import Input from '@/components/Input.vue'
 import Popover from '@/components/Popover.vue'
 import PopoverMenuItem from '@/components/PopoverMenuItem.vue'
+import Button from '@/components/Button.vue'
+import ButtonGroup from '@/components/ButtonGroup.vue'
+import {ChangeLanguage} from '@/i18n'
+import i18n from '@/i18n'
 
 const mainStore = useMainStore()
 const slidesStore = useSlidesStore()
@@ -110,6 +134,43 @@ const editingTitle = ref(false)
 const titleInputRef = ref<InstanceType<typeof Input>>()
 const titleValue = ref('')
 
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search)
+  try {
+    const data = JSON.parse((params.get('data')))
+    slidesStore.setTitle(data.title)
+    slidesStore.setSlides(data.slides)
+    console.log(data)
+    const lang = params.get('lang')
+    ChangeLanguage(lang)
+  } catch (error) {
+    console.log(error)
+  }
+  window.addEventListener('message', (event) => {
+    console.log("接受到事件", event.data)
+    window.parent.postMessage({
+      type: 'iframeResponse',
+      data: 'Hello from iframe'
+    }, '*')
+  });
+})
+const handleSaveReport = ()=>{
+  
+}
+onUnmounted(() => {
+  window.removeEventListener('message', () => { })
+})
+const handleChangePPT = (type: 'en' | 'zh') => {
+  window.parent.postMessage({
+    type: '_ppt_change_language',
+    data: type
+  }, '*')
+}
+const handleBack = () => {
+  window.parent.postMessage({
+    type: '_ppt_back',
+  }, '*')
+}
 const startEditTitle = () => {
   titleValue.value = title.value
   editingTitle.value = true
@@ -149,11 +210,16 @@ const openAIPPTDialog = () => {
   justify-content: space-between;
   padding: 0 5px;
 }
-.left, .right {
+
+.left,
+.right {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 5px;
 }
+
+
 .menu-item {
   height: 30px;
   display: flex;
@@ -168,11 +234,13 @@ const openAIPPTDialog = () => {
     font-size: 18px;
     color: #666;
   }
+
   .text {
     width: 18px;
     text-align: center;
     font-size: 17px;
   }
+
   .ai {
     background: linear-gradient(270deg, #d897fd, #33bcfc);
     background-clip: text;
@@ -184,6 +252,7 @@ const openAIPPTDialog = () => {
     background-color: #f1f1f1;
   }
 }
+
 .group-menu-item {
   height: 30px;
   display: flex;
@@ -198,6 +267,7 @@ const openAIPPTDialog = () => {
   .menu-item {
     padding: 0 3px;
   }
+
   .arrow-btn {
     display: flex;
     justify-content: center;
@@ -205,6 +275,7 @@ const openAIPPTDialog = () => {
     cursor: pointer;
   }
 }
+
 .title {
   height: 30px;
   margin-left: 2px;
@@ -221,6 +292,7 @@ const openAIPPTDialog = () => {
       line-height: 28px;
     }
   }
+
   .title-text {
     min-width: 20px;
     max-width: 400px;
@@ -236,6 +308,7 @@ const openAIPPTDialog = () => {
     }
   }
 }
+
 .github-link {
   display: inline-block;
   height: 30px;

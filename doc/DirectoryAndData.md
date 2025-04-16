@@ -34,4 +34,4 @@
 - `slides` 表示幻灯片页面数据，包括每一页的ID、元素内容、备注、背景、动画、切页方式等信息
 - `theme` 表示幻灯片主题数据，包括背景色、主题色、字体颜色、字体等信息
 
-具体类型的定义可见：[https://github.com/pipipi-pikachu/PPTist/blob/master/src/types/slides.ts](https://github.com/pipipi-pikachu/PPTist/blob/master/src/types/slides.ts)
+具体类型的定义可见：[https:///blob/master/src/types/slides.ts](https:///blob/master/src/types/slides.ts)

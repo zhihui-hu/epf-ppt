@@ -73,7 +73,7 @@ const handleClick = () => {
     color: $textColor;
 
     &:hover {
-      color: $themeColor;
+      color: $lightGray;
       border-color: $themeColor;
     }
   }

@@ -348,7 +348,7 @@ const currentGradientIndex = ref(0)
 const lineStyleOptions = ref<LineStyleType[]>(['solid', 'dashed', 'dotted'])
 
 const background = computed(() => {
-  if (!currentSlide.value.background) {
+  if (!currentSlide.value?.background) {
     return {
       type: 'solid',
       value: '#fff',
