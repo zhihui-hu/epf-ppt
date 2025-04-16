@@ -165,6 +165,6 @@ npm run dev
 - [关于AIPPT](/doc/AIPPT.md)
 
 下面是一些辅助开发的工具/仓库：
-- 导入PPTX文件参考：[pptxtojson](https://github.com/pipipi-pikachu/pptxtojson)
-- 绘制形状：[svgPathCreator](https://github.com/pipipi-pikachu/svgPathCreator)
+- 导入PPTX文件参考：[pptxtojson](https://github.com//pptxtojson)
+- 绘制形状：[svgPathCreator](https://github.com//svgPathCreator)
 

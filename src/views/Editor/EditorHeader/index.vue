@@ -86,7 +86,7 @@
       <Button size="small" @click="handleSaveReport" checked tyle="flex: 1;">
         {{ $t('editor.file.save') }}
       </Button>
-      <!-- <a class="github-link" v-tooltip="'Copyright © 2020-PRESENT pipipi-pikachu'" href="https://" target="_blank">
+      <!-- <a class="github-link" v-tooltip="'Copyright © 2020-PRESENT '" href="https://" target="_blank">
         <div class="menu-item"><IconGithub class="icon" /></div>
       </a> -->
     </div>

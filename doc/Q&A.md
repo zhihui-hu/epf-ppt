@@ -36,7 +36,7 @@ A. 作为一个在线幻灯片应用，导出、导入 PPTX 文件是非常重�
 
 - 导入：导入功能目前暂时没有合适的解决方案，还在调研和观望中。如果有感兴趣或做过相关内容的朋友，欢迎来 issues 中讨论。
 
-> PS. 我做了一个 [pptx转json](https://github.com/pipipi-pikachu/pptx2json) 的实验，如果你急需实现导入PPTX文件功能，可以此为参考自行实现。
+> PS. 我做了一个 [pptx转json](https://github.com//pptx2json) 的实验，如果你急需实现导入PPTX文件功能，可以此为参考自行实现。
 
 同时补充一点，本项目不是 office PPT 的专属在线编辑器，本质上与 office PPT 没有任何关系。【导入/导出 ppt 文件】只是项目的一个[功能]而非[目的]。
 
@@ -115,7 +115,7 @@ Export: The current export function is mainly based on [PptxGenJS](https://githu
 
 Import: The import function currently does not have a suitable solution and is still under investigation. If you are interested or have experience in related areas, please discuss in the issues.
 
-> PS. I made an experimental [pptx to json](https://github.com/pipipi-pikachu/pptx2json) converter. If you urgently need to implement the import PPTX file function, you can use this as a reference for your own implementation.
+> PS. I made an experimental [pptx to json](https://github.com//pptx2json) converter. If you urgently need to implement the import PPTX file function, you can use this as a reference for your own implementation.
 
 It should be noted that this project is not an exclusive online editor for Office PPT. It is essentially unrelated to Office PPT. The [import/export of PPT files] is just a [feature] of the project, not its [purpose].
 
