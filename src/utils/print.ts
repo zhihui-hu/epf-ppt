@@ -187,7 +187,7 @@ export const generatePDF = async (
 ): Promise<Blob> => {
   try {
     // 获取所有thumbnail元素
-    const thumbnails = parentElement.getElementsByClassName('thumbnail')
+    const thumbnails = parentElement.getElementsByClassName('break-page')
     if (thumbnails.length === 0) {
       throw new Error('No thumbnails found in the parent element')
     }
