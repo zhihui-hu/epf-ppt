@@ -11,14 +11,14 @@
     </div>
     <div class="configs">
       <div class="row">
-        <div class="title">导出范围：</div>
+        <div class="title">{{ t('editor.export.range') }}：</div>
         <RadioGroup class="config-item" v-model:value="rangeType">
-          <RadioButton style="width: 50%;" value="all">全部</RadioButton>
-          <RadioButton style="width: 50%;" value="current">当前页</RadioButton>
+          <RadioButton style="width: 50%;" value="all">{{ t('editor.export.all') }}</RadioButton>
+          <RadioButton style="width: 50%;" value="current">{{ t('editor.export.current') }}</RadioButton>
         </RadioGroup>
       </div>
       <div class="row">
-        <div class="title">每页数量：</div>
+        <div class="title">{{ t('editor.export.countPerPage') }}：</div>
         <Select class="config-item" v-model:value="count" :options="[
           { label: '1', value: 1 },
           { label: '2', value: 2 },
@@ -26,19 +26,19 @@
         ]" />
       </div>
       <div class="row">
-        <div class="title">边缘留白：</div>
+        <div class="title">{{ t('editor.export.marginPadding') }}：</div>
         <div class="config-item">
           <Switch v-model:value="padding" />
         </div>
       </div>
       <div class="tip">
-        提示：若打印预览与实际样式不一致，请在弹出的打印窗口中勾选【背景图形】选项。
+        {{ t('editor.export.printTip') }}
       </div>
     </div>
 
     <div class="btns">
-      <Button class="btn export" type="primary" @click="expPDF()">打印 / 导出 PDF</Button>
-      <Button class="btn close" @click="emit('close')">关闭</Button>
+      <Button class="btn export" type="primary" @click="expPDF()">{{ t('editor.export.printExportPDF') }}</Button>
+      <Button class="btn close" @click="emit('close')">{{ t('editor.export.close') }}</Button>
     </div>
   </div>
 </template>
@@ -48,6 +48,7 @@ import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import { print } from '@/utils/print'
+import { useI18n } from 'vue-i18n'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Switch from '@/components/Switch.vue'
@@ -56,6 +57,7 @@ import RadioButton from '@/components/RadioButton.vue'
 import RadioGroup from '@/components/RadioGroup.vue'
 import Select from '@/components/Select.vue'
 
+const { t } = useI18n()
 const emit = defineEmits<{
   (event: 'close'): void
 }>()

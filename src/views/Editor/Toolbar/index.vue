@@ -17,6 +17,7 @@ import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore } from '@/store'
 import { ToolbarStates } from '@/types/toolbar'
+import { useI18n } from 'vue-i18n'
 
 import ElementStylePanel from './ElementStylePanel/index.vue'
 import ElementPositionPanel from './ElementPositionPanel.vue'
@@ -27,6 +28,8 @@ import MultiPositionPanel from './MultiPositionPanel.vue'
 import MultiStylePanel from './MultiStylePanel.vue'
 import SymbolPanel from './SymbolPanel.vue'
 import Tabs from '@/components/Tabs.vue'
+
+const { t } = useI18n()
 
 interface ElementTabs {
   label: string
@@ -39,26 +42,26 @@ const { activeElementIdList, activeElementList, activeGroupElementId, handleElem
 const elementTabs = computed<ElementTabs[]>(() => {
   if (handleElement.value?.type === 'text') {
     return [
-      { label: '样式', key: ToolbarStates.EL_STYLE },
-      { label: '符号', key: ToolbarStates.SYMBOL },
-      { label: '位置', key: ToolbarStates.EL_POSITION },
-      { label: '动画', key: ToolbarStates.EL_ANIMATION },
+      { label: t('editor.toolbar.style'), key: ToolbarStates.EL_STYLE },
+      { label: t('editor.toolbar.symbol'), key: ToolbarStates.SYMBOL },
+      { label: t('editor.toolbar.position'), key: ToolbarStates.EL_POSITION },
+      { label: t('editor.toolbar.animation'), key: ToolbarStates.EL_ANIMATION },
     ]
   }
   return [
-    { label: '样式', key: ToolbarStates.EL_STYLE },
-    { label: '位置', key: ToolbarStates.EL_POSITION },
-    { label: '动画', key: ToolbarStates.EL_ANIMATION },
+    { label: t('editor.toolbar.style'), key: ToolbarStates.EL_STYLE },
+    { label: t('editor.toolbar.position'), key: ToolbarStates.EL_POSITION },
+    { label: t('editor.toolbar.animation'), key: ToolbarStates.EL_ANIMATION },
   ]
 })
 const slideTabs = [
-  { label: '设计', key: ToolbarStates.SLIDE_DESIGN },
-  { label: '切换', key: ToolbarStates.SLIDE_ANIMATION },
-  { label: '动画', key: ToolbarStates.EL_ANIMATION },
+  { label: t('editor.toolbar.design'), key: ToolbarStates.SLIDE_DESIGN },
+  { label: t('editor.toolbar.transition'), key: ToolbarStates.SLIDE_ANIMATION },
+  { label: t('editor.toolbar.animation'), key: ToolbarStates.EL_ANIMATION },
 ]
 const multiSelectTabs = [
-  { label: '样式（多选）', key: ToolbarStates.MULTI_STYLE },
-  { label: '位置（多选）', key: ToolbarStates.MULTI_POSITION },
+  { label: t('editor.toolbar.styleMultiple'), key: ToolbarStates.MULTI_STYLE },
+  { label: t('editor.toolbar.positionMultiple'), key: ToolbarStates.MULTI_POSITION },
 ]
 
 const setToolbarState = (value: ToolbarStates) => {

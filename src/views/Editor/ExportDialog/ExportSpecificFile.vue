@@ -2,18 +2,18 @@
   <div class="export-PPT-dialog">
     <div class="configs">
       <div class="row">
-        <div class="title">导出范围：</div>
+        <div class="title">{{ t('editor.export.range') }}：</div>
         <RadioGroup
           class="config-item"
           v-model:value="rangeType"
         >
-          <RadioButton style="width: 33.33%;" value="all">全部</RadioButton>
-          <RadioButton style="width: 33.33%;" value="current">当前页</RadioButton>
-          <RadioButton style="width: 33.33%;" value="custom">自定义</RadioButton>
+          <RadioButton style="width: 33.33%;" value="all">{{ t('editor.export.all') }}</RadioButton>
+          <RadioButton style="width: 33.33%;" value="current">{{ t('editor.export.current') }}</RadioButton>
+          <RadioButton style="width: 33.33%;" value="custom">{{ t('editor.export.custom') }}</RadioButton>
         </RadioGroup>
       </div>
       <div class="row" v-if="rangeType === 'custom'">
-        <div class="title" :data-range="`（${range[0]} ~ ${range[1]}）`">自定义范围：</div>
+        <div class="title" :data-range="`（${range[0]} ~ ${range[1]}）`">{{ t('editor.export.customRange') }}：</div>
         <Slider
           class="config-item"
           range
@@ -24,12 +24,12 @@
         />
       </div>
       <div class="tip">
-        提示：.PPT 是本应用的特有文件后缀，支持将该类型的文件导入回应用中。
+        {{ t('editor.export.pptTip') }}
       </div>
     </div>
     <div class="btns">
-      <Button class="btn export" type="primary" @click="exportSpecificFile(selectedSlides)">导出 .PPT 文件</Button>
-      <Button class="btn close" @click="emit('close')">关闭</Button>
+      <Button class="btn export" type="primary" @click="exportSpecificFile(selectedSlides)">{{ t('editor.export.exportPPTFileButton') }}</Button>
+      <Button class="btn close" @click="emit('close')">{{ t('editor.export.close') }}</Button>
     </div>
   </div>
 </template>
@@ -39,12 +39,14 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import useExport from '@/hooks/useExport'
+import { useI18n } from 'vue-i18n'
 
 import Slider from '@/components/Slider.vue'
 import Button from '@/components/Button.vue'
 import RadioButton from '@/components/RadioButton.vue'
 import RadioGroup from '@/components/RadioGroup.vue'
 
+const { t } = useI18n()
 const emit = defineEmits<{
   (event: 'close'): void
 }>()

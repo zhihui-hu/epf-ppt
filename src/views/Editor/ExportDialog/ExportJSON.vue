@@ -5,8 +5,8 @@
     </div>
 
     <div class="btns">
-      <Button class="btn export" type="primary" @click="exportJSON()">导出 JSON</Button>
-      <Button class="btn close" @click="emit('close')">关闭</Button>
+      <Button class="btn export" type="primary" @click="exportJSON()">{{ t('editor.export.exportJSON') }}</Button>
+      <Button class="btn close" @click="emit('close')">{{ t('editor.export.close') }}</Button>
     </div>
   </div>
 </template>
@@ -16,8 +16,10 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import useExport from '@/hooks/useExport'
+import { useI18n } from 'vue-i18n'
 import Button from '@/components/Button.vue'
 
+const { t } = useI18n()
 const emit = defineEmits<{
   (event: 'close'): void
 }>()

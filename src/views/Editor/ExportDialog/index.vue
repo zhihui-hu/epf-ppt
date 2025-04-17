@@ -17,6 +17,7 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore } from '@/store'
 import type { DialogForExportTypes } from '@/types/export'
+import { useI18n } from 'vue-i18n'
 
 import ExportImage from './ExportImage.vue'
 import ExportJSON from './ExportJSON.vue'
@@ -30,17 +31,18 @@ interface TabItem {
   label: string
 }
 
+const { t } = useI18n()
 const mainStore = useMainStore()
 const { dialogForExport } = storeToRefs(mainStore)
 
 const setDialogForExport = mainStore.setDialogForExport
 
 const tabs: TabItem[] = [
-  // { key: 'PPT', label: '导出 PPT 文件' },
-  { key: 'pptx', label: '导出 PPTX' },
-  { key: 'image', label: '导出图片' },
-  { key: 'json', label: '导出 JSON' },
-  { key: 'pdf', label: '打印 / 导出 PDF' },
+  { key: 'PPT', label: t('editor.export.exportPPT') },
+  { key: 'pptx', label: t('editor.export.exportPPTX') },
+  { key: 'image', label: t('editor.export.exportImage') },
+  { key: 'json', label: t('editor.export.exportJSON') },
+  { key: 'pdf', label: t('editor.export.exportPDF') },
 ]
 
 const currentDialogComponent = computed<unknown>(() => {

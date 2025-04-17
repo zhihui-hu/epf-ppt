@@ -18,7 +18,10 @@
 import { computed, ref } from 'vue'
 import { SYMBOL_LIST } from '@/configs/symbol'
 import emitter, { EmitterEvents } from '@/utils/emitter'
+import { useI18n } from 'vue-i18n'
 import Tabs from '@/components/Tabs.vue'
+
+const { t } = useI18n()
 
 const selectedSymbolKey = ref(SYMBOL_LIST[0].key)
 const symbolPool = computed(() => {
@@ -26,10 +29,10 @@ const symbolPool = computed(() => {
   return selectedSymbol?.children || []
 })
 
-const tabs = SYMBOL_LIST.map(item => ({
+const tabs = computed(() => SYMBOL_LIST.map(item => ({
   key: item.key,
-  label: item.label,
-}))
+  label: t(`editor.symbol.${item.key}`),
+})))
 
 const selectSymbol = (value: string) => {
   emitter.emit(EmitterEvents.RICH_TEXT_COMMAND, { action: { command: 'insert', value } })
