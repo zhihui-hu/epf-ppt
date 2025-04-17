@@ -5,6 +5,20 @@ export const SERVER_URL = (import.meta.env.MODE === 'development') ? '/api' : 'h
 export const ASSET_URL = 'https://asset.PPT.cn'
 
 export default {
+  batchUpload(data: any) {
+    const params = new URLSearchParams(window.location.search)
+    const token = params.get('code')
+    return axios({
+      baseURL: import.meta.env.VITE_APP_BASE_API,
+      url: `/file/batchUpload`,
+      method: 'post',
+      headers: {
+        "Content-Type": "multipart/form-data;",
+        Authorization: `Bearer ${token}`
+      },
+      data
+    })
+  },
   getMockData(filename: string): Promise<any> {
     return axios.get(`./mocks/${filename}.json`)
   },

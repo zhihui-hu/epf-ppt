@@ -13,20 +13,27 @@
           </template>
           <IconMore class="handler-item" />
         </Popover>
-        <IconComment class="handler-item" :class="{ 'active': showNotesPanel }" v-tooltip="'批注面板'" @click="toggleNotesPanel()" />
-        <IconMoveOne class="handler-item" :class="{ 'active': showSelectPanel }" v-tooltip="'选择窗格'" @click="toggleSelectPanel()" />
-        <IconSearch class="handler-item" :class="{ 'active': showSearchPanel }" v-tooltip="'查找/替换（Ctrl + F）'" @click="toggleSraechPanel()" />
+        <IconComment class="handler-item" :class="{ 'active': showNotesPanel }" v-tooltip="'批注面板'"
+          @click="toggleNotesPanel()" />
+        <IconMoveOne class="handler-item" :class="{ 'active': showSelectPanel }" v-tooltip="'选择窗格'"
+          @click="toggleSelectPanel()" />
+        <IconSearch class="handler-item" :class="{ 'active': showSearchPanel }" v-tooltip="'查找/替换（Ctrl + F）'"
+          @click="toggleSraechPanel()" />
       </div>
     </div>
 
     <div class="add-element-handler">
       <div class="handler-item group-btn" v-tooltip="'插入文字'">
         <IconFontSize class="icon" :class="{ 'active': creatingElement?.type === 'text' }" @click="drawText()" />
-        
+
         <Popover trigger="click" v-model:value="textTypeSelectVisible" style="height: 100%;" :offset="10">
           <template #content>
-            <PopoverMenuItem center @click="() => { drawText(); textTypeSelectVisible = false }"><IconTextRotationNone /> 横向文本框</PopoverMenuItem>
-            <PopoverMenuItem center @click="() => { drawText(true); textTypeSelectVisible = false }"><IconTextRotationDown /> 竖向文本框</PopoverMenuItem>
+            <PopoverMenuItem center @click="() => { drawText(); textTypeSelectVisible = false }">
+              <IconTextRotationNone /> 横向文本框
+            </PopoverMenuItem>
+            <PopoverMenuItem center @click="() => { drawText(true); textTypeSelectVisible = false }">
+              <IconTextRotationDown /> 竖向文本框
+            </PopoverMenuItem>
           </template>
           <IconDown class="arrow" />
         </Popover>
@@ -36,12 +43,14 @@
           <template #content>
             <ShapePool @select="shape => drawShape(shape)" />
           </template>
-          <IconGraphicDesign class="icon" :class="{ 'active': creatingCustomShape || creatingElement?.type === 'shape' }" />
+          <IconGraphicDesign class="icon"
+            :class="{ 'active': creatingCustomShape || creatingElement?.type === 'shape' }" />
         </Popover>
-        
+
         <Popover trigger="click" v-model:value="shapeMenuVisible" style="height: 100%;" :offset="10">
           <template #content>
-            <PopoverMenuItem center @click="() => { drawCustomShape(); shapeMenuVisible = false }">自由绘制</PopoverMenuItem>
+            <PopoverMenuItem center @click="() => { drawCustomShape(); shapeMenuVisible = false }">自由绘制
+            </PopoverMenuItem>
           </template>
           <IconDown class="arrow" />
         </Popover>
@@ -53,7 +62,8 @@
         <template #content>
           <LinePool @select="line => drawLine(line)" />
         </template>
-        <IconConnection class="handler-item" :class="{ 'active': creatingElement?.type === 'line' }" v-tooltip="'插入线条'" />
+        <IconConnection class="handler-item" :class="{ 'active': creatingElement?.type === 'line' }"
+          v-tooltip="'插入线条'" />
       </Popover>
       <Popover trigger="click" v-model:value="chartPoolVisible" :offset="10">
         <template #content>
@@ -63,21 +73,17 @@
       </Popover>
       <Popover trigger="click" v-model:value="tableGeneratorVisible" :offset="10">
         <template #content>
-          <TableGenerator
-            @close="tableGeneratorVisible = false"
-            @insert="({ row, col }) => { createTableElement(row, col); tableGeneratorVisible = false }"
-          />
+          <TableGenerator @close="tableGeneratorVisible = false"
+            @insert="({ row, col }) => { createTableElement(row, col); tableGeneratorVisible = false }" />
         </template>
         <IconInsertTable class="handler-item" v-tooltip="'插入表格'" />
       </Popover>
       <IconFormula class="handler-item" v-tooltip="'插入公式'" @click="latexEditorVisible = true" />
       <Popover trigger="click" v-model:value="mediaInputVisible" :offset="10">
         <template #content>
-          <MediaInput 
-            @close="mediaInputVisible = false"
+          <MediaInput @close="mediaInputVisible = false"
             @insertVideo="src => { createVideoElement(src); mediaInputVisible = false }"
-            @insertAudio="src => { createAudioElement(src); mediaInputVisible = false }"
-          />
+            @insertAudio="src => { createAudioElement(src); mediaInputVisible = false }" />
         </template>
         <IconVideoTwo class="handler-item" v-tooltip="'插入音视频'" />
       </Popover>
@@ -87,28 +93,20 @@
       <IconMinus class="handler-item viewport-size" v-tooltip="'画布缩小（Ctrl + -）'" @click="scaleCanvas('-')" />
       <Popover trigger="click" v-model:value="canvasScaleVisible">
         <template #content>
-          <PopoverMenuItem
-            center
-            v-for="item in canvasScalePresetList" 
-            :key="item" 
-            @click="applyCanvasPresetScale(item)"
-          >{{item}}%</PopoverMenuItem>
+          <PopoverMenuItem center v-for="item in canvasScalePresetList" :key="item"
+            @click="applyCanvasPresetScale(item)">{{ item }}%</PopoverMenuItem>
           <PopoverMenuItem center @click="resetCanvas(); canvasScaleVisible = false">适应屏幕</PopoverMenuItem>
         </template>
-        <span class="text">{{canvasScalePercentage}}</span>
+        <span class="text">{{ canvasScalePercentage }}</span>
       </Popover>
       <IconPlus class="handler-item viewport-size" v-tooltip="'画布放大（Ctrl + =）'" @click="scaleCanvas('+')" />
-      <IconFullScreen class="handler-item viewport-size-adaptation" v-tooltip="'适应屏幕（Ctrl + 0）'" @click="resetCanvas()" />
+      <IconFullScreen class="handler-item viewport-size-adaptation" v-tooltip="'适应屏幕（Ctrl + 0）'"
+        @click="resetCanvas()" />
     </div>
 
-    <Modal
-      v-model:visible="latexEditorVisible" 
-      :width="880"
-    >
-      <LaTeXEditor 
-        @close="latexEditorVisible = false"
-        @update="data => { createLatexElement(data); latexEditorVisible = false }"
-      />
+    <Modal v-model:visible="latexEditorVisible" :width="880">
+      <LaTeXEditor @close="latexEditorVisible = false"
+        @update="data => { createLatexElement(data); latexEditorVisible = false }" />
     </Modal>
   </div>
 </template>
@@ -116,6 +114,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import api from '@/services'
 import { useMainStore, useSnapshotStore } from '@/store'
 import { getImageDataURL } from '@/utils/image'
 import type { ShapePoolItem } from '@/configs/shapes'
@@ -169,7 +168,9 @@ const {
 const insertImageElement = (files: FileList) => {
   const imageFile = files[0]
   if (!imageFile) return
-  getImageDataURL(imageFile).then(dataURL => createImageElement(dataURL))
+  const formData = new FormData()
+  formData.append('files', imageFile)
+  api.batchUpload(formData).then(res => createImageElement(res.data[0].url))
 }
 
 const shapePoolVisible = ref(false)
@@ -240,13 +241,17 @@ const toggleNotesPanel = () => {
   font-size: 13px;
   user-select: none;
 }
-.left-handler, .more {
+
+.left-handler,
+.more {
   display: flex;
   align-items: center;
 }
+
 .more-icon {
   display: none;
 }
+
 .add-element-handler {
   position: absolute;
   top: 50%;
@@ -273,7 +278,8 @@ const toggleNotesPanel = () => {
         background-color: #f3f3f3;
       }
 
-      .icon, .arrow {
+      .icon,
+      .arrow {
         height: 100%;
         display: flex;
         justify-content: center;
@@ -287,10 +293,12 @@ const toggleNotesPanel = () => {
         &:hover {
           background-color: #e9e9e9;
         }
+
         &.active {
           color: $themeColor;
         }
       }
+
       .arrow {
         font-size: 12px;
 
@@ -301,6 +309,7 @@ const toggleNotesPanel = () => {
     }
   }
 }
+
 .handler-item {
   height: 30px;
   font-size: 14px;
@@ -316,7 +325,9 @@ const toggleNotesPanel = () => {
     opacity: .5;
   }
 }
-.left-handler, .right-handler {
+
+.left-handler,
+.right-handler {
   .handler-item {
     padding: 0 8px;
 
@@ -326,6 +337,7 @@ const toggleNotesPanel = () => {
     }
   }
 }
+
 .right-handler {
   display: flex;
   align-items: center;
@@ -342,19 +354,24 @@ const toggleNotesPanel = () => {
   }
 }
 
-@media screen and (width <= 1200px) {
+@media screen and (width <=1200px) {
   .right-handler .text {
     display: none;
   }
-  .more > .handler-item {
+
+  .more>.handler-item {
     display: none;
   }
+
   .more-icon {
     display: block;
   }
 }
-@media screen and (width <= 1000px) {
-  .left-handler, .right-handler {
+
+@media screen and (width <=1000px) {
+
+  .left-handler,
+  .right-handler {
     display: none;
   }
 }

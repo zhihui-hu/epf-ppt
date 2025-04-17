@@ -1,12 +1,12 @@
 <template>
   <div class="editor-header">
-    <div class="save-thumbnails-view" >
+    <div class="save-thumbnails-view">
       <div class="thumbnails" ref="pdfReportRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
           v-for="(slide, index) in slides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
     </div>
-    <div class="save-thumbnails-view" >
+    <div class="save-thumbnails-view">
       <div class="thumbnails" ref="pdfReportEnRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
           v-for="(slide, index) in enSlides" :key="slide.id" :slide="slide" :size="1600" />
@@ -112,6 +112,7 @@
 
 <script lang="ts" setup>
 import { nextTick, ref, onMounted, onUnmounted, computed } from 'vue'
+import api from '@/services'
 import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import useScreening from '@/hooks/useScreening'
@@ -213,9 +214,9 @@ const handleSaveReport = async () => {
     if (pdfReportRef.value) {
       zhPDFBlob = await generatePDF(pdfReportRef.value, pageSize)
       // 生成URL并立即打开预览
-      const url = URL.createObjectURL(zhPDFBlob)
-      // 立即打开预览
-      window.open(url, '_blank')
+      // const url = URL.createObjectURL(zhPDFBlob)
+      // // 立即打开预览
+      // window.open(url, '_blank')
 
     }
 
@@ -224,23 +225,25 @@ const handleSaveReport = async () => {
     if (pdfReportEnRef.value && enSlides.value.length > 0) {
       enPDFBlob = await generatePDF(pdfReportEnRef.value, pageSize)
       // 生成URL并立即打开预览
-      const url = URL.createObjectURL(enPDFBlob)
-      // 立即打开预览
-      window.open(url, '_blank')
+      // const url = URL.createObjectURL(enPDFBlob)
+      // // 立即打开预览
+      // window.open(url, '_blank')
     }
+    const zhFile = new File([zhPDFBlob], `${report.value.report.title}.pdf`, { type: 'application/pdf' });
+    const enFile = new File([enPDFBlob], `${report.value.reportUs.title}}.pdf`, { type: 'application/pdf' });
+    const formData = new FormData();
+    formData.append("files", zhFile);
+    formData.append("files", enFile);
+    const uploadRes = await api.batchUpload(formData);
+    console.log(uploadRes)
     // 发送数据到父组件
-    // window.parent.postMessage({
-    //   type: '_ppt_save_post',
-    //   data: {
-    //     pdfs: {
-    //       zh: zhPDFBlob,
-    //       en: enPDFBlob
-    //     },
-    //     data: JSON.stringify({
-    //       report: report.value,
-    //     })
-    //   }
-    // }, '*')
+    window.parent.postMessage({
+      type: '_ppt_save_post',
+      data: JSON.stringify({
+        report: report.value,
+        urls: uploadRes,
+      })
+    }, '*')
 
   } catch (error) {
     console.error('生成PDF失败:', error)

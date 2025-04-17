@@ -6,7 +6,7 @@
     v-contextmenu="contextmenusThumbnails"
   >
     <div class="add-slide">
-      <div class="btn" @click="createSlide()"><IconPlus class="icon" />添加幻灯片</div>
+      <div class="btn" @click="createSlide()"><IconPlus class="icon" />{{ t('editor.file.new') }}</div>
       <Popover trigger="click" placement="bottom-start" v-model:value="presetLayoutPopoverVisible" center>
         <template #content>
           <Templates @select="slide => { createSlideByTemplate(slide); presetLayoutPopoverVisible = false }" />
@@ -37,13 +37,13 @@
               :id="`section-title-input-${element?.sectionTag?.id || 'default'}`" 
               type="text"
               :value="element?.sectionTag?.title || ''"
-              placeholder="输入节名称"
+              :placeholder="t('editor.section.inputName')"
               @blur="$event => saveSection($event)"
               @keydown.enter.stop="$event => saveSection($event)"
               v-if="editingSectionId === element?.sectionTag?.id || (index === 0 && editingSectionId === 'default')"
             >
             <span class="text" v-else>
-              <div class="text-content">{{ element?.sectionTag ? (element?.sectionTag?.title || '无标题节') : '默认节' }}</div>
+              <div class="text-content">{{ element?.sectionTag ? (element?.sectionTag?.title || t('editor.section.untitled')) : t('editor.section.default') }}</div>
             </span>
           </div>
           <div
@@ -65,7 +65,7 @@
       </template>
     </Draggable>
 
-    <div class="page-number">幻灯片 {{slideIndex + 1}} / {{slides.length}}</div>
+    <div class="page-number">{{ t('editor.panels.thumbnails') }} {{slideIndex + 1}} / {{slides.length}}</div>
   </div>
 </template>
 
@@ -80,11 +80,14 @@ import useSlideHandler from '@/hooks/useSlideHandler'
 import useSectionHandler from '@/hooks/useSectionHandler'
 import useScreening from '@/hooks/useScreening'
 import useLoadSlides from '@/hooks/useLoadSlides'
+import { useI18n } from 'vue-i18n'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Templates from './Templates.vue'
 import Popover from '@/components/Popover.vue'
 import Draggable from 'vuedraggable'
+
+const { t } = useI18n()
 
 const mainStore = useMainStore()
 const slidesStore = useSlidesStore()
@@ -248,22 +251,22 @@ const contextmenusSection = (el: HTMLElement): ContextmenuItem[] => {
 
   return [
     {
-      text: '删除节',
+      text: t('editor.section.delete'),
       handler: () => removeSection(sectionId),
     },
     {
-      text: '删除节和幻灯片',
+      text: t('editor.section.deleteWithSlides'),
       handler: () => {
         mainStore.setActiveElementIdList([])
         removeSectionSlides(sectionId)
       },
     },
     {
-      text: '删除所有节',
+      text: t('editor.section.deleteAll'),
       handler: removeAllSection,
     },
     {
-      text: '重命名节',
+      text: t('editor.section.rename'),
       handler: () => editSection(sectionId),
     },
   ]
@@ -274,22 +277,22 @@ const { enterScreening, enterScreeningFromStart } = useScreening()
 const contextmenusThumbnails = (): ContextmenuItem[] => {
   return [
     {
-      text: '粘贴',
+      text: t('common.paste'),
       subText: 'Ctrl + V',
       handler: pasteSlide,
     },
     {
-      text: '全选',
+      text: t('common.selectAll'),
       subText: 'Ctrl + A',
       handler: selectAllSlide,
     },
     {
-      text: '新建页面',
+      text: t('editor.file.new'),
       subText: 'Enter',
       handler: createSlide,
     },
     {
-      text: '幻灯片放映',
+      text: t('screen.viewMode.presenter'),
       subText: 'F5',
       handler: enterScreeningFromStart,
     },
@@ -299,49 +302,49 @@ const contextmenusThumbnails = (): ContextmenuItem[] => {
 const contextmenusThumbnailItem = (): ContextmenuItem[] => {
   return [
     {
-      text: '剪切',
+      text: t('common.cut'),
       subText: 'Ctrl + X',
       handler: cutSlide,
     },
     {
-      text: '复制',
+      text: t('common.copy'),
       subText: 'Ctrl + C',
       handler: copySlide,
     },
     {
-      text: '粘贴',
+      text: t('common.paste'),
       subText: 'Ctrl + V',
       handler: pasteSlide,
     },
     {
-      text: '全选',
+      text: t('common.selectAll'),
       subText: 'Ctrl + A',
       handler: selectAllSlide,
     },
     { divider: true },
     {
-      text: '新建页面',
+      text: t('editor.file.new'),
       subText: 'Enter',
       handler: createSlide,
     },
     {
-      text: '复制页面',
+      text: t('editor.file.saveAs'),
       subText: 'Ctrl + D',
       handler: copyAndPasteSlide,
     },
     {
-      text: '删除页面',
+      text: t('common.delete'),
       subText: 'Delete',
       handler: () => deleteSlide(),
     },
     {
-      text: '增加节',
+      text: t('editor.section.add'),
       handler: createSection,
       disable: !!currentSlide.value.sectionTag,
     },
     { divider: true },
     {
-      text: '从当前放映',
+      text: t('screen.viewMode.presenter'),
       subText: 'Shift + F5',
       handler: enterScreening,
     },

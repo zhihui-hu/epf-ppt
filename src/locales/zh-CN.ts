@@ -69,6 +69,27 @@ export default {
       help: 'AI 帮助',
       settings: 'AI 设置',
     },
+    section: {
+      untitled: '无标题节',
+      default: '默认节',
+      delete: '删除节',
+      deleteWithSlides: '删除节和幻灯片',
+      deleteAll: '删除所有节',
+      rename: '重命名节',
+      add: '增加节',
+      inputName: '输入节名称'
+    },
+    template: {
+      insert: '插入模板',
+      types: {
+        all: '全部',
+        cover: '封面',
+        contents: '目录',
+        transition: '过渡',
+        content: '内容',
+        end: '结束'
+      }
+    }
   },
   screen: {
     viewMode: {

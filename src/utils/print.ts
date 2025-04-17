@@ -203,7 +203,6 @@ export const generatePDF = async (
     // 处理每个thumbnail
     for (let i = 0; i < thumbnails.length; i++) {
       const thumbnail = thumbnails[i] as HTMLElement
-      console.log(thumbnail)
       const canvas = await processThumbnail(thumbnail, pageSize)
 
       // 如果不是第一页，添加新页

@@ -69,6 +69,27 @@ export default {
       help: 'AI Help',
       settings: 'AI Settings',
     },
+    section: {
+      untitled: 'Untitled Section',
+      default: 'Default Section',
+      delete: 'Delete Section',
+      deleteWithSlides: 'Delete Section and Slides',
+      deleteAll: 'Delete All Sections',
+      rename: 'Rename Section',
+      add: 'Add Section',
+      inputName: 'Enter section name'
+    },
+    template: {
+      insert: 'Insert Template',
+      types: {
+        all: 'All',
+        cover: 'Cover',
+        contents: 'Contents',
+        transition: 'Transition',
+        content: 'Content',
+        end: 'End'
+      }
+    }
   },
   screen: {
     viewMode: {

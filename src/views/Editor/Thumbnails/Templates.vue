@@ -15,7 +15,7 @@
           v-for="item in types"
           :key="item.value"
           @click="activeType = item.value"
-        >{{ item.label }}</div>
+        >{{ t(`editor.template.types.${item.value}`) }}</div>
       </div>
       <div class="list" ref="listRef">
         <template v-for="slide in slides" :key="slide.id">
@@ -26,7 +26,7 @@
             <ThumbnailSlide class="thumbnail" :slide="slide" :size="180" />
     
             <div class="btns">
-              <Button class="btn" type="primary" size="small" @click="insertTemplate(slide)">插入模板</Button>
+              <Button class="btn" type="primary" size="small" @click="insertTemplate(slide)">{{ t('editor.template.insert') }}</Button>
             </div>
           </div>
         </template>
@@ -41,9 +41,12 @@ import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import type { Slide } from '@/types/slides'
 import api from '@/services'
+import { useI18n } from 'vue-i18n'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Button from '@/components/Button.vue'
+
+const { t } = useI18n()
 
 const emit = defineEmits<{
   (event: 'select', payload: Slide): void
@@ -57,12 +60,12 @@ const types = ref<{
   label: string
   value: string
 }[]>([
-  { label: '全部', value: 'all' },
-  { label: '封面', value: 'cover' },
-  { label: '目录', value: 'contents' },
-  { label: '过渡', value: 'transition' },
-  { label: '内容', value: 'content' },
-  { label: '结束', value: 'end' },
+  { label: 'all', value: 'all' },
+  { label: 'cover', value: 'cover' },
+  { label: 'contents', value: 'contents' },
+  { label: 'transition', value: 'transition' },
+  { label: 'content', value: 'content' },
+  { label: 'end', value: 'end' },
 ])
 const activeType = ref('all')
 
