@@ -167,6 +167,7 @@ const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
     const dataParams = JSON.parse((params.get('data')))
+    console.log(dataParams)
     const lang = params.get('lang')
     locale.value = lang
     report.value = dataParams
