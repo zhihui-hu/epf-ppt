@@ -1,13 +1,13 @@
 <template>
   <div class="editor-header">
-    <div class="thumbnails-view" v-show="false">
-      <div class="thumbnails" ref="pdfThumbnailsRef">
+    <div class="save-thumbnails-view" >
+      <div class="thumbnails" ref="pdfReportRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
           v-for="(slide, index) in slides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
     </div>
-    <div class="thumbnails-view" v-show="false">
-      <div class="thumbnails" ref="pdfThumbnailsEnRef">
+    <div class="save-thumbnails-view" >
+      <div class="thumbnails" ref="pdfReportEnRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
           v-for="(slide, index) in enSlides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
@@ -147,8 +147,8 @@ const editingTitle = ref(false)
 const titleInputRef = ref<InstanceType<typeof Input>>()
 const titleValue = ref('')
 const report = ref<any>()
-const pdfThumbnailsRef = ref<HTMLDivElement>()
-const pdfThumbnailsEnRef = ref<HTMLDivElement>()
+const pdfReportRef = ref<HTMLDivElement>()
+const pdfReportEnRef = ref<HTMLDivElement>()
 const enSlides = ref([])
 
 onMounted(() => nextTick(init))
@@ -210,27 +210,37 @@ const handleSaveReport = async () => {
 
     // 生成中文版本PDF
     let zhPDFBlob: Blob | null = null
-    if (pdfThumbnailsRef.value) {
-      zhPDFBlob = await generatePDF(pdfThumbnailsRef.value, pageSize)
+    if (pdfReportRef.value) {
+      zhPDFBlob = await generatePDF(pdfReportRef.value, pageSize)
+      // 生成URL并立即打开预览
+      const url = URL.createObjectURL(zhPDFBlob)
+      // 立即打开预览
+      window.open(url, '_blank')
+
     }
 
     // 生成英文版本PDF
     let enPDFBlob: Blob | null = null
-    if (pdfThumbnailsEnRef.value && enSlides.value.length > 0) {
-      enPDFBlob = await generatePDF(pdfThumbnailsEnRef.value, pageSize)
+    if (pdfReportEnRef.value && enSlides.value.length > 0) {
+      enPDFBlob = await generatePDF(pdfReportEnRef.value, pageSize)
+      // 生成URL并立即打开预览
+      const url = URL.createObjectURL(enPDFBlob)
+      // 立即打开预览
+      window.open(url, '_blank')
     }
-
     // 发送数据到父组件
-    window.parent.postMessage({
-      type: '_ppt_save_post',
-      data: JSON.stringify({
-        report: report.value,
-        pdfs: {
-          zh: zhPDFBlob,
-          en: enPDFBlob
-        }
-      })
-    }, '*')
+    // window.parent.postMessage({
+    //   type: '_ppt_save_post',
+    //   data: {
+    //     pdfs: {
+    //       zh: zhPDFBlob,
+    //       en: enPDFBlob
+    //     },
+    //     data: JSON.stringify({
+    //       report: report.value,
+    //     })
+    //   }
+    // }, '*')
 
   } catch (error) {
     console.error('生成PDF失败:', error)
@@ -402,7 +412,7 @@ const openAIPPTDialog = () => {
   height: 30px;
 }
 
-.thumbnails-view {
+.save-thumbnails-view {
   position: absolute;
   top: 0;
   left: 0;

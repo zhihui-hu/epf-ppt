@@ -2,46 +2,28 @@
   <div class="export-pdf-dialog">
     <div class="thumbnails-view">
       <div class="thumbnails" ref="pdfThumbnailsRef">
-        <ThumbnailSlide 
-          class="thumbnail" 
-          :slide="currentSlide" 
-          :size="1600" 
-          v-if="rangeType === 'current'"
-        />
+        <ThumbnailSlide class="thumbnail" :slide="currentSlide" :size="1600" v-if="rangeType === 'current'" />
         <template v-else>
-          <ThumbnailSlide 
-            class="thumbnail" 
-            :class="{ 'break-page': (index + 1) % count === 0 }"
-            v-for="(slide, index) in slides" 
-            :key="slide.id" 
-            :slide="slide" 
-            :size="1600" 
-          />
+          <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % count === 0 }"
+            v-for="(slide, index) in slides" :key="slide.id" :slide="slide" :size="1600" />
         </template>
       </div>
     </div>
     <div class="configs">
       <div class="row">
         <div class="title">导出范围：</div>
-        <RadioGroup
-          class="config-item"
-          v-model:value="rangeType"
-        >
+        <RadioGroup class="config-item" v-model:value="rangeType">
           <RadioButton style="width: 50%;" value="all">全部</RadioButton>
           <RadioButton style="width: 50%;" value="current">当前页</RadioButton>
         </RadioGroup>
       </div>
       <div class="row">
         <div class="title">每页数量：</div>
-        <Select 
-          class="config-item"
-          v-model:value="count"
-          :options="[
-            { label: '1', value: 1 },
-            { label: '2', value: 2 },
-            { label: '3', value: 3 },
-          ]"
-        />
+        <Select class="config-item" v-model:value="count" :options="[
+          { label: '1', value: 1 },
+          { label: '2', value: 2 },
+          { label: '3', value: 3 },
+        ]" />
       </div>
       <div class="row">
         <div class="title">边缘留白：</div>
@@ -86,6 +68,7 @@ const count = ref(1)
 const padding = ref(true)
 
 const expPDF = () => {
+  console.log(pdfThumbnailsRef.value)
   if (!pdfThumbnailsRef.value) return
   const pageSize = {
     width: 1600,
@@ -106,6 +89,7 @@ const expPDF = () => {
   position: relative;
   overflow: hidden;
 }
+
 .thumbnails-view {
   @include absolute-0();
 
@@ -115,11 +99,13 @@ const expPDF = () => {
     @include absolute-0();
   }
 }
+
 .thumbnail {
   &.break-page {
     break-after: page;
   }
 }
+
 .configs {
   width: 300px;
   height: calc(100% - 100px);
@@ -138,6 +124,7 @@ const expPDF = () => {
   .title {
     width: 100px;
   }
+
   .config-item {
     flex: 1;
   }
@@ -149,6 +136,7 @@ const expPDF = () => {
     margin-top: 25px;
   }
 }
+
 .btns {
   width: 300px;
   height: 100px;
@@ -160,6 +148,7 @@ const expPDF = () => {
   .export {
     flex: 1;
   }
+
   .close {
     width: 100px;
     margin-left: 10px;

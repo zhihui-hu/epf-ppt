@@ -6,8 +6,8 @@ ZIP_FILE ?= dist.tar.gz
 TARGET_PATH ?= /app/e-portfolio/ppt
 SSH_NAME_STAGE ?=dw-test
 SSH_NAME_PROD ?=epf
-WEB_URL_STAGE ?= http://test.epf.openalpha.cn
-WEB_URL_PROD ?= http://epf.openalpha.cn
+WEB_URL_STAGE ?= http://test.epf.openalpha.cn/ppt
+WEB_URL_PROD ?= http://epf.openalpha.cn/ppt
 
 # 检查 npm 是否安装
 NPM := $(shell command -v npm 2> /dev/null)
