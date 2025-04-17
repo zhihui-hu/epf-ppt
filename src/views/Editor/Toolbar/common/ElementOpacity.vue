@@ -1,14 +1,16 @@
 <template>
   <div class="element-opacity">
+    <div class="title">{{ $t('editor.element.opacity.title') }}</div>
+    
     <div class="row">
-      <div style="width: 40%;">不透明度：</div>
+      <div class="label">{{ $t('editor.element.opacity.value') }}</div>
       <Slider
         :min="0"
         :max="1"
         :step="0.1"
         :value="opacity"
         @update:value="value => updateOpacity(value as number)" 
-        style="width: 60%;"
+        class="slider"
       />
     </div>
   </div>
@@ -19,10 +21,12 @@ import { ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
+import { useI18n } from 'vue-i18n'
 import Slider from '@/components/Slider.vue'
 
 const slidesStore = useSlidesStore()
 const { handleElement } = storeToRefs(useMainStore())
+const { t } = useI18n()
 
 const opacity = ref<number>(1)
 
@@ -42,10 +46,27 @@ const updateOpacity = (value: number) => {
 </script>
 
 <style lang="scss" scoped>
+.element-opacity {
+  padding: 10px;
+}
+
+.title {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
 .row {
   width: 100%;
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.label {
+  width: 40%;
+}
+
+.slider {
+  flex: 1;
 }
 </style>

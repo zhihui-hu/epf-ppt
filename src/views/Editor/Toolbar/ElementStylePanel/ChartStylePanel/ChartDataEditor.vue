@@ -68,7 +68,7 @@
 
     <div class="btns">
       <div class="left">
-        图表类型：{{ CHART_TYPE_MAP[chartType] }}
+        {{ $t('editor.chart.type') }}：{{ $t(`editor.chart.types.${chartType}`) }}
         <Popover trigger="click" placement="top" v-model:value="chartTypeSelectVisible">
           <template #content>
             <PopoverMenuItem
@@ -76,15 +76,15 @@
               v-for="item in chartList" 
               :key="item" 
               @click="chartType = item; chartTypeSelectVisible = false"
-            >{{CHART_TYPE_MAP[item]}}</PopoverMenuItem>
+            >{{ $t(`editor.chart.types.${item}`) }}</PopoverMenuItem>
           </template>
-          <span class="change">点击更换</span>
+          <span class="change">{{ $t('editor.chart.change') }}</span>
         </Popover>
       </div>
       <div class="right">
-        <Button class="btn" @click="closeEditor()">取消</Button>
-        <Button class="btn" @click="clear()">清空数据</Button>
-        <Button type="primary" class="btn" @click="getTableData()">确认</Button>
+        <Button class="btn" @click="closeEditor()">{{ $t('common.cancel') }}</Button>
+        <Button class="btn" @click="clear()">{{ $t('editor.chart.clear') }}</Button>
+        <Button type="primary" class="btn" @click="getTableData()">{{ $t('common.confirm') }}</Button>
       </div>
     </div>
   </div>

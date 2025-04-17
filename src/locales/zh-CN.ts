@@ -89,7 +89,247 @@ export default {
         content: '内容',
         end: '结束'
       }
-    }
+    },
+    canvas: {
+      undo: '撤销（Ctrl + Z）',
+      redo: '重做（Ctrl + Y）',
+      notesPanel: '批注面板',
+      selectPanel: '选择窗格',
+      searchPanel: '查找替换',
+      search: '查找/替换（Ctrl + F）',
+      insertText: '插入文字',
+      horizontalText: '横向文本框',
+      verticalText: '竖向文本框',
+      insertShape: '插入形状',
+      freeDraw: '自由绘制',
+      insertImage: '插入图片',
+      insertLine: '插入线条',
+      insertChart: '插入图表',
+      insertTable: '插入表格',
+      insertFormula: '插入公式',
+      insertMedia: '插入音视频',
+      zoomOut: '画布缩小（Ctrl + -）',
+      zoomIn: '画布放大（Ctrl + =）',
+      fitToScreen: '适应屏幕（Ctrl + 0）',
+      fitToScreenText: '适应屏幕'
+    },
+    table: {
+      title: '选择表格大小：{size}',
+      custom: '自定义',
+      back: '返回',
+      rows: '行数：',
+      columns: '列数：',
+      cancel: '取消',
+      confirm: '确认',
+      warning: '行数/列数必须在0~20之间！',
+      cellFill: '单元格填充',
+      enableTheme: '启用主题表格：',
+      rowHeader: '标题行',
+      rowFooter: '汇总行',
+      colHeader: '第一列',
+      colFooter: '最后一列',
+      themeColor: '主题颜色：'
+    },
+    link: {
+      slidePage: '幻灯片页面 {target}',
+      change: '更换',
+      remove: '移除',
+      dialog: {
+        webPlaceholder: '请输入网页链接地址',
+        preview: '预览：',
+        webLink: '网页链接',
+        slideLink: '幻灯片页面',
+        cancel: '取消',
+        confirm: '确认'
+      }
+    },
+    shape: {
+      create: {
+        title: '点击绘制任意形状，首尾闭合完成绘制，按 ESC 键或鼠标右键取消，按 ENTER 键提前完成',
+        esc: 'ESC',
+        enter: 'ENTER'
+      },
+      clickToReplace: '点击替换形状',
+      solidFill: '纯色填充',
+      gradientFill: '渐变填充',
+      patternFill: '图片填充',
+      linearGradient: '线性渐变',
+      radialGradient: '径向渐变',
+      currentColor: '当前色块',
+      gradientAngle: '渐变角度',
+      alignTop: '顶对齐',
+      alignMiddle: '居中',
+      alignBottom: '底对齐',
+      formatPainter: '形状格式刷',
+      formatPainterTip: '双击连续使用'
+    },
+    element: {
+      colorMask: {
+        title: '着色（蒙版）：',
+        color: '蒙版颜色：'
+      },
+      filter: {
+        title: '滤镜设置',
+        enable: '启用滤镜',
+        blur: '模糊',
+        brightness: '亮度',
+        contrast: '对比度',
+        grayscale: '灰度',
+        saturate: '饱和度',
+        'hue-rotate': '色相',
+        sepia: '褐色',
+        invert: '反转',
+        opacity: '不透明度',
+        presets: {
+          blackWhite: '黑白',
+          vintage: '复古',
+          sharpen: '锐化',
+          soft: '柔和',
+          warm: '暖色',
+          bright: '明亮',
+          vivid: '鲜艳',
+          blur: '模糊',
+          invert: '反转'
+        }
+      },
+      opacity: {
+        title: '不透明度设置',
+        value: '不透明度'
+      },
+      outline: {
+        title: '边框设置',
+        enable: '启用边框',
+        style: '边框样式',
+        color: '边框颜色',
+        width: '边框粗细'
+      },
+      shadow: {
+        title: '阴影设置',
+        enable: '启用阴影',
+        color: '阴影颜色',
+        blur: '模糊度',
+        offsetX: '水平偏移',
+        offsetY: '垂直偏移',
+        soft: '柔和阴影',
+        hard: '硬阴影',
+        glow: '发光效果',
+        presets: {
+          title: '预设阴影',
+          none: '无阴影',
+          small: '小阴影',
+          medium: '中等阴影',
+          large: '大阴影',
+          custom: '自定义'
+        }
+      },
+      flip: {
+        title: '翻转',
+        vertical: '垂直翻转',
+        horizontal: '水平翻转'
+      },
+    },
+    text: {
+      font: {
+        search: '搜索字体'
+      },
+      size: {
+        search: '搜索字号',
+        increase: '增大字号',
+        decrease: '减小字号'
+      },
+      color: '文字颜色',
+      highlight: '文字高亮',
+      bold: '加粗',
+      italic: '斜体',
+      underline: '下划线',
+      strikethrough: '删除线',
+      superscript: '上标',
+      subscript: '下标',
+      code: '行内代码',
+      quote: '引用',
+      clear: '清除格式',
+      formatPainter: '格式刷（双击连续使用）',
+      link: {
+        title: '超链接',
+        placeholder: '请输入超链接',
+        remove: '移除',
+        confirm: '确认',
+        error: '不是正确的网页链接地址'
+      },
+      align: {
+        left: '左对齐',
+        center: '居中',
+        right: '右对齐',
+        justify: '两端对齐'
+      },
+      list: {
+        bullet: '项目符号',
+        ordered: '编号'
+      },
+      indent: {
+        increase: '增大段落缩进',
+        decrease: '减小段落缩进',
+        firstLine: {
+          increase: '增大首行缩进',
+          decrease: '减小首行缩进'
+        }
+      },
+      lineHeight: '行间距',
+      paragraphSpace: '段间距',
+      wordSpace: '字间距',
+      fill: '文本框填充',
+      times: '倍',
+      preset: {
+        title: '大标题',
+        subtitle: '小标题',
+        body: '正文',
+        bodySmall: '正文[小]',
+        note1: '注释 1',
+        note2: '注释 2'
+      }
+    },
+    chart: {
+      type: '图表类型',
+      change: '点击更换',
+      clear: '清空数据',
+      edit: '编辑图表',
+      stack: '堆叠样式',
+      smooth: '使用平滑曲线',
+      background: '背景填充',
+      textColor: '文字颜色',
+      theme: '主题配色',
+      presetThemes: '预置图表主题',
+      slideTheme: '幻灯片主题',
+      customTheme: '自定义配色',
+      addThemeColor: '添加主题色',
+      types: {
+        bar: '柱状图',
+        column: '条形图',
+        line: '折线图',
+        area: '面积图',
+        scatter: '散点图',
+        pie: '饼图',
+        ring: '环形图',
+        radar: '雷达图'
+      }
+    },
+    image: {
+      crop: '裁剪图片',
+      byShape: '按形状',
+      byAspectRatio: '按',
+      radius: '圆角半径',
+      replace: '替换图片',
+      reset: '重置样式',
+      setBackground: '设为背景'
+    },
+    line: {
+      style: '线条样式',
+      color: '线条颜色',
+      width: '线条宽度',
+      startPoint: '起点样式',
+      endPoint: '终点样式',
+      swapDirection: '交换方向'
+    },
   },
   screen: {
     viewMode: {

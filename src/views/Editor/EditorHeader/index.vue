@@ -3,7 +3,7 @@
     <div class="save-thumbnails-view">
       <div class="thumbnails" ref="pdfReportRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
-          v-for="(slide, index) in slides" :key="slide.id" :slide="slide" :size="1600" />
+          v-for="(slide, index) in zhSlides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
     </div>
     <div class="save-thumbnails-view">
@@ -150,6 +150,7 @@ const titleValue = ref('')
 const report = ref<any>()
 const pdfReportRef = ref<HTMLDivElement>()
 const pdfReportEnRef = ref<HTMLDivElement>()
+const zhSlides = ref([])
 const enSlides = ref([])
 
 onMounted(() => nextTick(init))
@@ -193,14 +194,8 @@ const handleSaveReport = async () => {
     } else {
       report.value.reportUs = json
     }
-
-    // 准备英文版本的数据
-    if (locale.value === 'zh-CN' && report.value.reportUs) {
-      enSlides.value = report.value.reportUs.slides
-    } else if (locale.value === 'en-US' && report.value.report) {
-      enSlides.value = report.value.report.slides
-    }
-
+    enSlides.value = report.value.reportUs.slides
+    zhSlides.value = report.value.report.slides
     await nextTick()
 
     const pageSize = {
@@ -235,14 +230,16 @@ const handleSaveReport = async () => {
     formData.append("files", zhFile);
     formData.append("files", enFile);
     const uploadRes = await api.batchUpload(formData);
-    console.log(uploadRes)
+    console.log(JSON.stringify(uploadRes.data))
+    const message = uploadRes.data.map((it, index) => ({
+      ...it,
+      lang: index === 0 ? 'zh-CN' : 'en-US',
+      report: index === 0 ? report.value.report : report.value.reportUs,
+    }))
     // 发送数据到父组件
     window.parent.postMessage({
       type: '_ppt_save_post',
-      data: JSON.stringify({
-        report: report.value,
-        urls: uploadRes,
-      })
+      message: JSON.stringify(message)
     }, '*')
 
   } catch (error) {

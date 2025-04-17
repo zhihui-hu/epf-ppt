@@ -1,16 +1,21 @@
 <template>
   <div class="element-flip">
+    <div class="title">{{ $t('editor.element.flip.title') }}</div>
     <ButtonGroup class="row">
       <CheckboxButton 
         style="flex: 1;"
         :checked="flipV"
         @click="updateFlip({ flipV: !flipV })"
-      ><IconFlipVertically /> 垂直翻转</CheckboxButton>
+      >
+        <IconFlipVertically /> {{ $t('editor.element.flip.vertical') }}
+      </CheckboxButton>
       <CheckboxButton 
         style="flex: 1;"
         :checked="flipH"
         @click="updateFlip({ flipH: !flipH })"
-      ><IconFlipHorizontally /> 水平翻转</CheckboxButton>
+      >
+        <IconFlipHorizontally /> {{ $t('editor.element.flip.horizontal') }}
+      </CheckboxButton>
     </ButtonGroup>
   </div>
 </template>
@@ -21,12 +26,14 @@ import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import type { ImageOrShapeFlip } from '@/types/slides'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
+import { useI18n } from 'vue-i18n'
 
 import CheckboxButton from '@/components/CheckboxButton.vue'
 import ButtonGroup from '@/components/ButtonGroup.vue'
 
 const slidesStore = useSlidesStore()
 const { handleElement } = storeToRefs(useMainStore())
+const { t } = useI18n()
 
 const flipH = ref(false)
 const flipV = ref(false)
@@ -48,10 +55,19 @@ const updateFlip = (flipProps: ImageOrShapeFlip) => {
 </script>
 
 <style lang="scss" scoped>
+.element-flip {
+  padding: 10px;
+}
+
+.title {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
 .row {
   width: 100%;
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 10px;
 }
 </style>

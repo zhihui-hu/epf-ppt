@@ -10,7 +10,7 @@
       class="input"
       v-if="type === 'web'" 
       v-model:value="address" 
-      placeholder="请输入网页链接地址"
+      :placeholder="t('editor.link.dialog.webPlaceholder')"
     />
 
     <Select 
@@ -21,13 +21,13 @@
     />
 
     <div class="preview" v-if="type === 'slide' && selectedSlide">
-      <div>预览：</div>
+      <div>{{ t('editor.link.dialog.preview') }}</div>
       <ThumbnailSlide class="thumbnail" :slide="selectedSlide" :size="500" />
     </div>
 
     <div class="btns">
-      <Button @click="emit('close')" style="margin-right: 10px;">取消</Button>
-      <Button type="primary" @click="save()">确认</Button>
+      <Button @click="emit('close')" style="margin-right: 10px;">{{ t('editor.link.dialog.cancel') }}</Button>
+      <Button type="primary" @click="save()">{{ t('editor.link.dialog.confirm') }}</Button>
     </div>
   </div>
 </template>
@@ -38,6 +38,9 @@ import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import type { ElementLinkType, PPTElementLink } from '@/types/slides'
 import useLink from '@/hooks/useLink'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Tabs from '@/components/Tabs.vue'
@@ -63,7 +66,7 @@ const slideId = ref('')
 
 const slideOptions = computed(() => {
   return slides.value.map((item, index) => ({
-    label: `幻灯片 ${index + 1}`,
+    label: t('editor.link.dialog.slideLink') + ` ${index + 1}`,
     value: item.id,
     disabled: currentSlide.value.id === item.id,
   }))
@@ -78,8 +81,8 @@ const selectedSlide = computed(() => {
 })
 
 const tabs: TabItem[] = [
-  { key: 'web', label: '网页链接' },
-  { key: 'slide', label: '幻灯片页面' },
+  { key: 'web', label: t('editor.link.dialog.webLink') },
+  { key: 'slide', label: t('editor.link.dialog.slideLink') },
 ]
 
 const { setLink } = useLink()

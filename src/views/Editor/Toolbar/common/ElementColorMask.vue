@@ -1,28 +1,10 @@
 <template>
   <div class="element-color-mask">
-    <div class="row">
-      <div style="width: 40%;">着色（蒙版）：</div>
-      <div class="switch-wrapper" style="width: 60%;">
-        <Switch 
-          :value="hasColorMask" 
-          @update:value="value => toggleColorMask(value)" 
-        />
-      </div>
+    <div class="title">{{ $t('editor.element.colorMask.title') }}</div>
+    <div class="color-picker">
+      <span>{{ $t('editor.element.colorMask.color') }}</span>
+      <el-color-picker v-model="color" @change="handleColorChange" />
     </div>
-    <template v-if="hasColorMask">
-      <div class="row" style="margin-top: 15px;">
-        <div style="width: 40%;">蒙版颜色：</div>
-        <Popover trigger="click" style="width: 60%;">
-          <template #content>
-            <ColorPicker
-              :modelValue="colorMask"
-              @update:modelValue="value => updateColorMask(value)"
-            />
-          </template>
-          <ColorButton :color="colorMask" />
-        </Popover>
-      </div>
-    </template>
   </div>
 </template>
 
@@ -32,6 +14,7 @@ import { storeToRefs } from 'pinia'
 import tinycolor from 'tinycolor2'
 import { useMainStore, useSlidesStore } from '@/store'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
+import { useI18n } from 'vue-i18n'
 
 import ColorButton from '@/components/ColorButton.vue'
 import ColorPicker from '@/components/ColorPicker/index.vue'
@@ -43,19 +26,20 @@ const { handleElement, handleElementId } = storeToRefs(useMainStore())
 const { theme } = storeToRefs(slidesStore)
 
 const { addHistorySnapshot } = useHistorySnapshot()
+const { t } = useI18n()
 
 const defaultColorMask = computed(() => {
   const themeColor = theme.value.themeColors[0]
   return tinycolor(themeColor).setAlpha(0.5).toRgbString()
 })
-const colorMask = ref('')
+const color = ref('')
 const hasColorMask = ref(false)
 
 watch(handleElement, () => {
   if (!handleElement.value || handleElement.value.type !== 'image') return
 
   if (handleElement.value.colorMask) {
-    colorMask.value = handleElement.value.colorMask
+    color.value = handleElement.value.colorMask
     hasColorMask.value = true
   }
   else hasColorMask.value = false
@@ -76,16 +60,25 @@ const updateColorMask = (colorMask: string) => {
   slidesStore.updateElement({ id: handleElementId.value, props: { colorMask } })
   addHistorySnapshot()
 }
+
+const handleColorChange = (value) => {
+  // Handle color change logic here
+}
 </script>
 
 <style lang="scss" scoped>
-.row {
-  width: 100%;
+.element-color-mask {
+  padding: 10px;
+}
+
+.title {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.color-picker {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
-}
-.switch-wrapper {
-  text-align: right;
+  gap: 10px;
 }
 </style>

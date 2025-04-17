@@ -1,18 +1,21 @@
 <template>
   <div class="element-outline">
+    <div class="title">{{ $t('editor.element.outline.title') }}</div>
+    
     <div class="row" v-if="!fixed">
-      <div style="width: 40%;">启用边框：</div>
-      <div class="switch-wrapper" style="width: 60%;">
+      <div class="label">{{ $t('editor.element.outline.enable') }}</div>
+      <div class="switch-wrapper">
         <Switch 
           :value="hasOutline" 
           @update:value="value => toggleOutline(value)" 
         />
       </div>
     </div>
+
     <template v-if="hasOutline && outline">
       <div class="row">
-        <div style="width: 40%;">边框样式：</div>
-        <SelectCustom style="width: 60%;">
+        <div class="label">{{ $t('editor.element.outline.style') }}</div>
+        <SelectCustom class="select">
           <template #options>
             <div class="option" v-for="item in lineStyleOptions" :key="item" @click="updateOutline({ style: item })">
               <SVGLine :type="item" />
@@ -23,9 +26,10 @@
           </template>
         </SelectCustom>
       </div>
+
       <div class="row">
-        <div style="width: 40%;">边框颜色：</div>
-        <Popover trigger="click" style="width: 60%;">
+        <div class="label">{{ $t('editor.element.outline.color') }}</div>
+        <Popover trigger="click" class="color-picker">
           <template #content>
             <ColorPicker
               :modelValue="outline.color"
@@ -35,12 +39,13 @@
           <ColorButton :color="outline.color || '#000'" />
         </Popover>
       </div>
+
       <div class="row">
-        <div style="width: 40%;">边框粗细：</div>
+        <div class="label">{{ $t('editor.element.outline.width') }}</div>
         <NumberInput 
           :value="outline.width || 0" 
           @update:value="value => updateOutline({ width: value })" 
-          style="width: 60%;" 
+          class="number-input"
         />
       </div>
     </template>
@@ -53,6 +58,7 @@ import { storeToRefs } from 'pinia'
 import { useMainStore, useSlidesStore } from '@/store'
 import type { LineStyleType, PPTElementOutline } from '@/types/slides'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
+import { useI18n } from 'vue-i18n'
 
 import SVGLine from '../common/SVGLine.vue'
 import ColorButton from '@/components/ColorButton.vue'
@@ -71,6 +77,7 @@ withDefaults(defineProps<{
 const slidesStore = useSlidesStore()
 const { theme } = storeToRefs(slidesStore)
 const { handleElement } = storeToRefs(useMainStore())
+const { t } = useI18n()
 
 const outline = ref<PPTElementOutline>()
 const hasOutline = ref(false)
@@ -105,16 +112,44 @@ const toggleOutline = (checked: boolean) => {
 </script>
 
 <style lang="scss" scoped>
+.element-outline {
+  padding: 10px;
+}
+
+.title {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
 .row {
   width: 100%;
-  height: 30px;
   display: flex;
   align-items: center;
   margin-bottom: 10px;
+  gap: 10px;
 }
+
+.label {
+  width: 40%;
+}
+
 .switch-wrapper {
+  flex: 1;
   text-align: right;
 }
+
+.select {
+  flex: 1;
+}
+
+.color-picker {
+  flex: 1;
+}
+
+.number-input {
+  flex: 1;
+}
+
 .option {
   height: 32px;
   padding: 0 5px;

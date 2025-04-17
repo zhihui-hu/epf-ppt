@@ -1,44 +1,44 @@
 <template>
   <div class="canvas-tool">
     <div class="left-handler">
-      <IconBack class="handler-item" :class="{ 'disable': !canUndo }" v-tooltip="'撤销（Ctrl + Z）'" @click="undo()" />
-      <IconNext class="handler-item" :class="{ 'disable': !canRedo }" v-tooltip="'重做（Ctrl + Y）'" @click="redo()" />
+      <IconBack class="handler-item" :class="{ 'disable': !canUndo }" v-tooltip="t('editor.canvas.undo')" @click="undo()" />
+      <IconNext class="handler-item" :class="{ 'disable': !canRedo }" v-tooltip="t('editor.canvas.redo')" @click="redo()" />
       <div class="more">
         <Divider type="vertical" style="height: 20px;" />
         <Popover class="more-icon" trigger="click" v-model:value="moreVisible" :offset="10">
           <template #content>
-            <PopoverMenuItem center @click="toggleNotesPanel(); moreVisible = false">批注面板</PopoverMenuItem>
-            <PopoverMenuItem center @click="toggleSelectPanel(); moreVisible = false">选择窗格</PopoverMenuItem>
-            <PopoverMenuItem center @click="toggleSraechPanel(); moreVisible = false">查找替换</PopoverMenuItem>
+            <PopoverMenuItem center @click="toggleNotesPanel(); moreVisible = false">{{ t('editor.canvas.notesPanel') }}</PopoverMenuItem>
+            <PopoverMenuItem center @click="toggleSelectPanel(); moreVisible = false">{{ t('editor.canvas.selectPanel') }}</PopoverMenuItem>
+            <PopoverMenuItem center @click="toggleSraechPanel(); moreVisible = false">{{ t('editor.canvas.searchPanel') }}</PopoverMenuItem>
           </template>
           <IconMore class="handler-item" />
         </Popover>
-        <IconComment class="handler-item" :class="{ 'active': showNotesPanel }" v-tooltip="'批注面板'"
+        <IconComment class="handler-item" :class="{ 'active': showNotesPanel }" v-tooltip="t('editor.canvas.notesPanel')"
           @click="toggleNotesPanel()" />
-        <IconMoveOne class="handler-item" :class="{ 'active': showSelectPanel }" v-tooltip="'选择窗格'"
+        <IconMoveOne class="handler-item" :class="{ 'active': showSelectPanel }" v-tooltip="t('editor.canvas.selectPanel')"
           @click="toggleSelectPanel()" />
-        <IconSearch class="handler-item" :class="{ 'active': showSearchPanel }" v-tooltip="'查找/替换（Ctrl + F）'"
+        <IconSearch class="handler-item" :class="{ 'active': showSearchPanel }" v-tooltip="t('editor.canvas.search')"
           @click="toggleSraechPanel()" />
       </div>
     </div>
 
     <div class="add-element-handler">
-      <div class="handler-item group-btn" v-tooltip="'插入文字'">
+      <div class="handler-item group-btn" v-tooltip="t('editor.canvas.insertText')">
         <IconFontSize class="icon" :class="{ 'active': creatingElement?.type === 'text' }" @click="drawText()" />
 
         <Popover trigger="click" v-model:value="textTypeSelectVisible" style="height: 100%;" :offset="10">
           <template #content>
             <PopoverMenuItem center @click="() => { drawText(); textTypeSelectVisible = false }">
-              <IconTextRotationNone /> 横向文本框
+              <IconTextRotationNone /> {{ t('editor.canvas.horizontalText') }}
             </PopoverMenuItem>
             <PopoverMenuItem center @click="() => { drawText(true); textTypeSelectVisible = false }">
-              <IconTextRotationDown /> 竖向文本框
+              <IconTextRotationDown /> {{ t('editor.canvas.verticalText') }}
             </PopoverMenuItem>
           </template>
           <IconDown class="arrow" />
         </Popover>
       </div>
-      <div class="handler-item group-btn" v-tooltip="'插入形状'" :offset="10">
+      <div class="handler-item group-btn" v-tooltip="t('editor.canvas.insertShape')" :offset="10">
         <Popover trigger="click" style="height: 100%;" v-model:value="shapePoolVisible" :offset="10">
           <template #content>
             <ShapePool @select="shape => drawShape(shape)" />
@@ -49,58 +49,58 @@
 
         <Popover trigger="click" v-model:value="shapeMenuVisible" style="height: 100%;" :offset="10">
           <template #content>
-            <PopoverMenuItem center @click="() => { drawCustomShape(); shapeMenuVisible = false }">自由绘制
+            <PopoverMenuItem center @click="() => { drawCustomShape(); shapeMenuVisible = false }">{{ t('editor.canvas.freeDraw') }}
             </PopoverMenuItem>
           </template>
           <IconDown class="arrow" />
         </Popover>
       </div>
       <FileInput @change="files => insertImageElement(files)">
-        <IconPicture class="handler-item" v-tooltip="'插入图片'" />
+        <IconPicture class="handler-item" v-tooltip="t('editor.canvas.insertImage')" />
       </FileInput>
       <Popover trigger="click" v-model:value="linePoolVisible" :offset="10">
         <template #content>
           <LinePool @select="line => drawLine(line)" />
         </template>
         <IconConnection class="handler-item" :class="{ 'active': creatingElement?.type === 'line' }"
-          v-tooltip="'插入线条'" />
+          v-tooltip="t('editor.canvas.insertLine')" />
       </Popover>
       <Popover trigger="click" v-model:value="chartPoolVisible" :offset="10">
         <template #content>
           <ChartPool @select="chart => { createChartElement(chart); chartPoolVisible = false }" />
         </template>
-        <IconChartProportion class="handler-item" v-tooltip="'插入图表'" />
+        <IconChartProportion class="handler-item" v-tooltip="t('editor.canvas.insertChart')" />
       </Popover>
       <Popover trigger="click" v-model:value="tableGeneratorVisible" :offset="10">
         <template #content>
           <TableGenerator @close="tableGeneratorVisible = false"
             @insert="({ row, col }) => { createTableElement(row, col); tableGeneratorVisible = false }" />
         </template>
-        <IconInsertTable class="handler-item" v-tooltip="'插入表格'" />
+        <IconInsertTable class="handler-item" v-tooltip="t('editor.canvas.insertTable')" />
       </Popover>
-      <IconFormula class="handler-item" v-tooltip="'插入公式'" @click="latexEditorVisible = true" />
-      <Popover trigger="click" v-model:value="mediaInputVisible" :offset="10">
+      <IconFormula class="handler-item" v-tooltip="t('editor.canvas.insertFormula')" @click="latexEditorVisible = true" />
+      <!-- <Popover trigger="click" v-model:value="mediaInputVisible" :offset="10">
         <template #content>
           <MediaInput @close="mediaInputVisible = false"
             @insertVideo="src => { createVideoElement(src); mediaInputVisible = false }"
             @insertAudio="src => { createAudioElement(src); mediaInputVisible = false }" />
         </template>
-        <IconVideoTwo class="handler-item" v-tooltip="'插入音视频'" />
-      </Popover>
+        <IconVideoTwo class="handler-item" v-tooltip="t('editor.canvas.insertMedia')" />
+      </Popover> -->
     </div>
 
     <div class="right-handler">
-      <IconMinus class="handler-item viewport-size" v-tooltip="'画布缩小（Ctrl + -）'" @click="scaleCanvas('-')" />
+      <IconMinus class="handler-item viewport-size" v-tooltip="t('editor.canvas.zoomOut')" @click="scaleCanvas('-')" />
       <Popover trigger="click" v-model:value="canvasScaleVisible">
         <template #content>
           <PopoverMenuItem center v-for="item in canvasScalePresetList" :key="item"
             @click="applyCanvasPresetScale(item)">{{ item }}%</PopoverMenuItem>
-          <PopoverMenuItem center @click="resetCanvas(); canvasScaleVisible = false">适应屏幕</PopoverMenuItem>
+          <PopoverMenuItem center @click="resetCanvas(); canvasScaleVisible = false">{{ t('editor.canvas.fitToScreenText') }}</PopoverMenuItem>
         </template>
         <span class="text">{{ canvasScalePercentage }}</span>
       </Popover>
-      <IconPlus class="handler-item viewport-size" v-tooltip="'画布放大（Ctrl + =）'" @click="scaleCanvas('+')" />
-      <IconFullScreen class="handler-item viewport-size-adaptation" v-tooltip="'适应屏幕（Ctrl + 0）'"
+      <IconPlus class="handler-item viewport-size" v-tooltip="t('editor.canvas.zoomIn')" @click="scaleCanvas('+')" />
+      <IconFullScreen class="handler-item viewport-size-adaptation" v-tooltip="t('editor.canvas.fitToScreen')"
         @click="resetCanvas()" />
     </div>
 
@@ -122,6 +122,7 @@ import type { LinePoolItem } from '@/configs/lines'
 import useScaleCanvas from '@/hooks/useScaleCanvas'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
 import useCreateElement from '@/hooks/useCreateElement'
+import { useI18n } from 'vue-i18n'
 
 import ShapePool from './ShapePool.vue'
 import LinePool from './LinePool.vue'
@@ -134,6 +135,8 @@ import Modal from '@/components/Modal.vue'
 import Divider from '@/components/Divider.vue'
 import Popover from '@/components/Popover.vue'
 import PopoverMenuItem from '@/components/PopoverMenuItem.vue'
+
+const { t } = useI18n()
 
 const mainStore = useMainStore()
 const { creatingElement, creatingCustomShape, showSelectPanel, showSearchPanel, showNotesPanel } = storeToRefs(mainStore)

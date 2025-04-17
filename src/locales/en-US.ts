@@ -89,7 +89,235 @@ export default {
         content: 'Content',
         end: 'End'
       }
-    }
+    },
+    canvas: {
+      undo: 'Undo (Ctrl + Z)',
+      redo: 'Redo (Ctrl + Y)',
+      notesPanel: 'Notes Panel',
+      selectPanel: 'Selection Pane',
+      searchPanel: 'Find and Replace',
+      search: 'Find/Replace (Ctrl + F)',
+      insertText: 'Insert Text',
+      horizontalText: 'Horizontal Text Box',
+      verticalText: 'Vertical Text Box',
+      insertShape: 'Insert Shape',
+      freeDraw: 'Free Draw',
+      insertImage: 'Insert Image',
+      insertLine: 'Insert Line',
+      insertChart: 'Insert Chart',
+      insertTable: 'Insert Table',
+      insertFormula: 'Insert Formula',
+      insertMedia: 'Insert Media',
+      zoomOut: 'Zoom Out (Ctrl + -)',
+      zoomIn: 'Zoom In (Ctrl + =)',
+      fitToScreen: 'Fit to Screen (Ctrl + 0)',
+      fitToScreenText: 'Fit to Screen'
+    },
+    table: {
+      title: 'Select table size: {size}',
+      custom: 'Custom',
+      back: 'Back',
+      rows: 'Rows:',
+      columns: 'Columns:',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
+      warning: 'Rows/Columns must be between 0 and 20!'
+    },
+    link: {
+      slidePage: 'Slide page {target}',
+      change: 'Change',
+      remove: 'Remove',
+      dialog: {
+        webPlaceholder: 'Please enter web link address',
+        preview: 'Preview:',
+        webLink: 'Web Link',
+        slideLink: 'Slide Page',
+        cancel: 'Cancel',
+        confirm: 'Confirm'
+      }
+    },
+    element: {
+      colorMask: {
+        title: 'Color Mask:',
+        color: 'Mask Color:'
+      },
+      filter: {
+        title: 'Filter Settings',
+        enable: 'Enable Filter',
+        blur: 'Blur',
+        brightness: 'Brightness',
+        contrast: 'Contrast',
+        grayscale: 'Grayscale',
+        saturate: 'Saturation',
+        'hue-rotate': 'Hue',
+        sepia: 'Sepia',
+        invert: 'Invert',
+        opacity: 'Opacity',
+        presets: {
+          blackWhite: 'Black & White',
+          vintage: 'Vintage',
+          sharpen: 'Sharpen',
+          soft: 'Soft',
+          warm: 'Warm',
+          bright: 'Bright',
+          vivid: 'Vivid',
+          blur: 'Blur',
+          invert: 'Invert'
+        }
+      },
+      opacity: {
+        title: 'Opacity Settings',
+        value: 'Opacity'
+      },
+      outline: {
+        title: 'Outline Settings',
+        enable: 'Enable Outline',
+        style: 'Outline Style',
+        color: 'Outline Color',
+        width: 'Outline Width'
+      },
+      shadow: {
+        title: 'Shadow Settings',
+        enable: 'Enable Shadow',
+        color: 'Shadow Color',
+        blur: 'Blur',
+        offsetX: 'Horizontal Offset',
+        offsetY: 'Vertical Offset',
+        soft: 'Soft Shadow',
+        hard: 'Hard Shadow',
+        glow: 'Glow Effect',
+        presets: {
+          title: 'Preset Filters',
+          none: 'No Shadow',
+          small: 'Small Shadow',
+          medium: 'Medium Shadow',
+          large: 'Large Shadow',
+          custom: 'Custom'
+        }
+      },
+      flip: {
+        title: 'Flip',
+        vertical: 'Vertical Flip',
+        horizontal: 'Horizontal Flip'
+      },
+    },
+    text: {
+      font: {
+        search: 'Search font'
+      },
+      size: {
+        search: 'Search size',
+        increase: 'Increase size',
+        decrease: 'Decrease size'
+      },
+      color: 'Text color',
+      highlight: 'Text highlight',
+      bold: 'Bold',
+      italic: 'Italic',
+      underline: 'Underline',
+      strikethrough: 'Strikethrough',
+      superscript: 'Superscript',
+      subscript: 'Subscript',
+      code: 'Inline code',
+      quote: 'Quote',
+      clear: 'Clear format',
+      formatPainter: 'Format painter (double click for continuous use)',
+      link: {
+        title: 'Hyperlink',
+        placeholder: 'Please enter hyperlink',
+        remove: 'Remove',
+        confirm: 'Confirm',
+        error: 'Not a valid URL'
+      },
+      align: {
+        left: 'Left align',
+        center: 'Center',
+        right: 'Right align',
+        justify: 'Justify'
+      },
+      list: {
+        bullet: 'Bullet list',
+        ordered: 'Numbered list'
+      },
+      indent: {
+        increase: 'Increase indent',
+        decrease: 'Decrease indent',
+        firstLine: {
+          increase: 'Increase first line indent',
+          decrease: 'Decrease first line indent'
+        }
+      },
+      lineHeight: 'Line Height',
+      paragraphSpace: 'Paragraph Spacing',
+      wordSpace: 'Word Spacing',
+      fill: 'Text Box Fill',
+      times: 'times',
+      preset: {
+        title: 'Title',
+        subtitle: 'Subtitle',
+        body: 'Body',
+        bodySmall: 'Body Small',
+        note1: 'Note 1',
+        note2: 'Note 2'
+      }
+    },
+    chart: {
+      type: 'Chart Type',
+      change: 'Click to Change',
+      clear: 'Clear Data',
+      edit: 'Edit Chart',
+      stack: 'Stack Style',
+      smooth: 'Use Smooth Curve',
+      background: 'Background Fill',
+      textColor: 'Text Color',
+      theme: 'Theme Colors',
+      presetThemes: 'Preset Chart Themes',
+      slideTheme: 'Slide Theme',
+      customTheme: 'Custom Colors',
+      addThemeColor: 'Add Theme Color',
+      types: {
+        bar: 'Bar Chart',
+        column: 'Column Chart',
+        line: 'Line Chart',
+        area: 'Area Chart',
+        scatter: 'Scatter Chart',
+        pie: 'Pie Chart',
+        ring: 'Ring Chart',
+        radar: 'Radar Chart'
+      }
+    },
+    audio: {
+      iconColor: 'Icon Color',
+      autoplay: 'Autoplay',
+      loop: 'Loop'
+    },
+    image: {
+      crop: 'Crop Image',
+      byShape: 'By Shape',
+      byAspectRatio: 'By',
+      radius: 'Border Radius',
+      replace: 'Replace Image',
+      reset: 'Reset Style',
+      setBackground: 'Set as Background'
+    },
+    latex: {
+      edit: 'Edit LaTeX',
+      color: 'Color',
+      strokeWidth: 'Stroke Width'
+    },
+    line: {
+      style: 'Line Style',
+      color: 'Line Color',
+      width: 'Line Width',
+      startPoint: 'Start Point',
+      endPoint: 'End Point',
+      swapDirection: 'Swap Direction'
+    },
+    video: {
+      poster: 'Video Poster',
+      resetPoster: 'Reset Poster',
+      autoplay: 'Autoplay'
+    },
   },
   screen: {
     viewMode: {
