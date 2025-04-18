@@ -1,11 +1,7 @@
 <template>
   <div class="export-dialog">
-    <Tabs 
-      :tabs="tabs" 
-      :value="dialogForExport" 
-      card
-      @update:value="key => setDialogForExport(key as DialogForExportTypes)" 
-    />
+    <Tabs :tabs="tabs" :value="dialogForExport" card
+      @update:value="key => setDialogForExport(key as DialogForExportTypes)" />
     <div class="content">
       <component :is="currentDialogComponent" @close="setDialogForExport('')"></component>
     </div>
@@ -37,13 +33,19 @@ const { dialogForExport } = storeToRefs(mainStore)
 
 const setDialogForExport = mainStore.setDialogForExport
 
-const tabs: TabItem[] = [
-  { key: 'PPT', label: t('editor.export.exportPPT') },
+let tabs: TabItem[] = [
+
   { key: 'pptx', label: t('editor.export.exportPPTX') },
   { key: 'image', label: t('editor.export.exportImage') },
-  { key: 'json', label: t('editor.export.exportJSON') },
   { key: 'pdf', label: t('editor.export.exportPDF') },
 ]
+if (import.meta.env.VITE_APP_ENV === 'development') {
+  tabs = [
+    ...tabs,
+    { key: 'PPT', label: t('editor.export.exportPPT') },
+    { key: 'json', label: t('editor.export.exportJSON') },
+  ]
+}
 
 const currentDialogComponent = computed<unknown>(() => {
   const dialogMap = {
@@ -62,6 +64,7 @@ const currentDialogComponent = computed<unknown>(() => {
 .export-dialog {
   margin: -20px;
 }
+
 .content {
   height: 460px;
   padding: 12px;

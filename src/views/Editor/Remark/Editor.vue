@@ -38,6 +38,7 @@ import { initProsemirrorEditor, createDocument } from '@/utils/prosemirror'
 import { addMark, autoSelectAll, getTextAttrs, type TextAttrs } from '@/utils/prosemirror/utils'
 import { toggleList } from '@/utils/prosemirror/commands/toggleList'
 import tippy, { type Instance } from 'tippy.js'
+import { useI18n } from 'vue-i18n'
 
 import ColorPicker from '@/components/ColorPicker/index.vue'
 import Popover from '@/components/Popover.vue'
@@ -51,6 +52,7 @@ const emit = defineEmits<{
   (event: 'update', payload: string): void
 }>()
 
+const { t } = useI18n()
 const mainStore = useMainStore()
 
 const editorViewRef = ref<HTMLElement>()
@@ -177,7 +179,7 @@ onMounted(() => {
       input: handleInput,
     },
   }, {
-    placeholder: '点击输入演讲者备注',
+    placeholder: t('editor.remark.placeholder'),
   })
 
   menuInstance.value = tippy(editorViewRef.value!, {

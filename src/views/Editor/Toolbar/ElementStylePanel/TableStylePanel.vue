@@ -119,8 +119,8 @@
     <Divider />
 
     <div class="row theme-switch">
-      <div style="width: 40%;">{{ $t('editor.table.enableTheme') }}</div>
-      <div class="switch-wrapper" style="width: 60%;">
+      <div style="width: 60%;">{{ $t('editor.table.enableTheme') }}</div>
+      <div class="switch-wrapper" style="width: 40%;">
         <Switch 
           :value="hasTheme" 
           @update:value="value => toggleTheme(value)" 

@@ -22,7 +22,6 @@ import { isPC } from "@/utils/common";
 import type { Slide } from "@/types/slides";
 import message from "./utils/message";
 import { useBuildInfo } from "./utils/build-info";
-import { initLang } from "./i18n";
 
 import api from "@/services";
 

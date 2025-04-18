@@ -1,232 +1,258 @@
 <template>
   <div class="rich-text-base">
-    <el-tooltip :content="$t('editor.text.font.search')" placement="top">
-      <el-input
-        v-model="fontSearch"
-        :placeholder="$t('editor.text.font.search')"
-        size="small"
-        clearable
-      />
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.size.search')" placement="top">
-      <el-input
-        v-model="sizeSearch"
-        :placeholder="$t('editor.text.size.search')"
-        size="small"
-        clearable
-      />
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.color')" placement="top">
-      <el-color-picker v-model="color" size="small" />
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.highlight')" placement="top">
-      <el-color-picker v-model="highlight" size="small" />
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.bold')" placement="top">
-      <el-button
-        :type="isBold ? 'primary' : 'default'"
-        size="small"
-        @click="toggleBold"
+    <SelectGroup class="row">
+      <Select
+        style="width: 60%;"
+        :value="richTextAttrs.fontname"
+        search
+        :searchLabel="t('editor.text.font.search')"
+        @update:value="value => emitRichTextCommand('fontname', value as string)"
+        :options="fontOptions"
       >
-        <i class="el-icon-bold" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.italic')" placement="top">
-      <el-button
-        :type="isItalic ? 'primary' : 'default'"
-        size="small"
-        @click="toggleItalic"
+        <template #icon>
+          <IconFontSize />
+        </template>
+      </Select>
+      <Select
+        style="width: 40%;"
+        :value="richTextAttrs.fontsize"
+        search
+        :searchLabel="t('editor.text.size.search')"
+        @update:value="value => emitRichTextCommand('fontsize', value as string)"
+        :options="fontSizeOptions.map(item => ({
+          label: item, value: item
+        }))"
       >
-        <i class="el-icon-italic" />
-      </el-button>
-    </el-tooltip>
+        <template #icon>
+          <IconAddText />
+        </template>
+      </Select>
+    </SelectGroup>
 
-    <el-tooltip :content="$t('editor.text.underline')" placement="top">
-      <el-button
-        :type="isUnderline ? 'primary' : 'default'"
-        size="small"
-        @click="toggleUnderline"
-      >
-        <i class="el-icon-underline" />
-      </el-button>
-    </el-tooltip>
+    <ButtonGroup class="row" passive>
+      <Popover trigger="click" style="width: 30%;">
+        <template #content>
+          <ColorPicker
+            :modelValue="richTextAttrs.color"
+            @update:modelValue="value => emitRichTextCommand('color', value)"
+          />
+        </template>
+        <TextColorButton first v-tooltip="t('editor.text.color')" :color="richTextAttrs.color">
+          <IconText />
+        </TextColorButton>
+      </Popover>
+      <Popover trigger="click" style="width: 30%;">
+        <template #content>
+          <ColorPicker
+            :modelValue="richTextAttrs.backcolor"
+            @update:modelValue="value => emitRichTextCommand('backcolor', value)"
+          />
+        </template>
+        <TextColorButton v-tooltip="t('editor.text.highlight')" :color="richTextAttrs.backcolor">
+          <IconHighLight />
+        </TextColorButton>
+      </Popover>
+      <Button 
+        class="font-size-btn"
+        style="width: 20%;"
+        v-tooltip="t('editor.text.size.increase')"
+        @click="emitRichTextCommand('fontsize-add')"
+      ><IconFontSize />+</Button>
+      <Button
+        last
+        class="font-size-btn"
+        style="width: 20%;"
+        v-tooltip="t('editor.text.size.decrease')"
+        @click="emitRichTextCommand('fontsize-reduce')"
+      ><IconFontSize />-</Button>
+    </ButtonGroup>
 
-    <el-tooltip :content="$t('editor.text.strikethrough')" placement="top">
-      <el-button
-        :type="isStrikethrough ? 'primary' : 'default'"
-        size="small"
-        @click="toggleStrikethrough"
-      >
-        <i class="el-icon-strikethrough" />
-      </el-button>
-    </el-tooltip>
+    <ButtonGroup class="row">
+      <CheckboxButton 
+        style="flex: 1;"
+        :checked="richTextAttrs.bold"
+        v-tooltip="t('editor.text.bold')"
+        @click="emitRichTextCommand('bold')"
+      ><IconTextBold /></CheckboxButton>
+      <CheckboxButton 
+        style="flex: 1;"
+        :checked="richTextAttrs.em"
+        v-tooltip="t('editor.text.italic')"
+        @click="emitRichTextCommand('em')"
+      ><IconTextItalic /></CheckboxButton>
+      <CheckboxButton 
+        style="flex: 1;"
+        :checked="richTextAttrs.underline"
+        v-tooltip="t('editor.text.underline')"
+        @click="emitRichTextCommand('underline')"
+      ><IconTextUnderline /></CheckboxButton>
+      <CheckboxButton 
+        style="flex: 1;"
+        :checked="richTextAttrs.strikethrough"
+        v-tooltip="t('editor.text.strikethrough')"
+        @click="emitRichTextCommand('strikethrough')"
+      ><IconStrikethrough /></CheckboxButton>
+    </ButtonGroup>
 
-    <el-tooltip :content="$t('editor.text.superscript')" placement="top">
-      <el-button
-        :type="isSuperscript ? 'primary' : 'default'"
-        size="small"
-        @click="toggleSuperscript"
-      >
-        <i class="el-icon-superscript" />
-      </el-button>
-    </el-tooltip>
+    <ButtonGroup class="row">
+      <CheckboxButton
+        style="flex: 1;"
+        :checked="richTextAttrs.superscript"
+        v-tooltip="t('editor.text.superscript')"
+        @click="emitRichTextCommand('superscript')"
+      >A²</CheckboxButton>
+      <CheckboxButton
+        style="flex: 1;"
+        :checked="richTextAttrs.subscript"
+        v-tooltip="t('editor.text.subscript')"
+        @click="emitRichTextCommand('subscript')"
+      >A₂</CheckboxButton>
+      <CheckboxButton
+        style="flex: 1;"
+        :checked="richTextAttrs.code"
+        v-tooltip="t('editor.text.code')"
+        @click="emitRichTextCommand('code')"
+      ><IconCode /></CheckboxButton>
+      <CheckboxButton
+        style="flex: 1;"
+        :checked="richTextAttrs.blockquote"
+        v-tooltip="t('editor.text.quote')"
+        @click="emitRichTextCommand('blockquote')"
+      ><IconQuote /></CheckboxButton>
+    </ButtonGroup>
 
-    <el-tooltip :content="$t('editor.text.subscript')" placement="top">
-      <el-button
-        :type="isSubscript ? 'primary' : 'default'"
-        size="small"
-        @click="toggleSubscript"
-      >
-        <i class="el-icon-subscript" />
-      </el-button>
-    </el-tooltip>
+    <ButtonGroup class="row" passive>
+      <CheckboxButton
+        first
+        style="flex: 1;"
+        v-tooltip="t('editor.text.clear')"
+        @click="emitRichTextCommand('clear')"
+      ><IconFormat /></CheckboxButton>
+      <CheckboxButton
+        style="flex: 1;"
+        :checked="!!textFormatPainter"
+        v-tooltip="t('editor.text.formatPainter')"
+        @click="toggleTextFormatPainter()"
+        @dblclick="toggleTextFormatPainter(true)"
+      ><IconFormatBrush /></CheckboxButton>
+      <Popover placement="bottom-end" trigger="click" v-model:value="linkPopoverVisible" style="width: 33.33%;">
+        <template #content>
+          <div class="link-popover">
+            <Input v-model:value="link" :placeholder="t('editor.text.link.placeholder')" />
+            <div class="btns">
+              <Button size="small" :disabled="!richTextAttrs.link" @click="removeLink()" style="margin-right: 5px;">{{ t('editor.text.link.remove') }}</Button>
+              <Button size="small" type="primary" @click="updateLink(link)">{{ t('editor.text.link.confirm') }}</Button>
+            </div>
+          </div>
+        </template>
+        <CheckboxButton
+          last
+          style="width: 100%;"
+          :checked="!!richTextAttrs.link"
+          v-tooltip="t('editor.text.link.title')"
+          @click="openLinkPopover()"
+        ><IconLinkOne /></CheckboxButton>
+      </Popover>
+    </ButtonGroup>
+    <Divider />
 
-    <el-tooltip :content="$t('editor.text.code')" placement="top">
-      <el-button
-        :type="isCode ? 'primary' : 'default'"
-        size="small"
-        @click="toggleCode"
-      >
-        <i class="el-icon-code" />
-      </el-button>
-    </el-tooltip>
+    <RadioGroup 
+      class="row" 
+      button-style="solid" 
+      :value="richTextAttrs.align"
+      @update:value="value => emitRichTextCommand('align', value)"
+    >
+      <RadioButton value="left" v-tooltip="t('editor.text.align.left')" style="flex: 1;"><IconAlignTextLeft /></RadioButton>
+      <RadioButton value="center" v-tooltip="t('editor.text.align.center')" style="flex: 1;"><IconAlignTextCenter /></RadioButton>
+      <RadioButton value="right" v-tooltip="t('editor.text.align.right')" style="flex: 1;"><IconAlignTextRight /></RadioButton>
+      <RadioButton value="justify" v-tooltip="t('editor.text.align.justify')" style="flex: 1;"><IconAlignTextBoth /></RadioButton>
+    </RadioGroup>
 
-    <el-tooltip :content="$t('editor.text.quote')" placement="top">
-      <el-button
-        :type="isQuote ? 'primary' : 'default'"
-        size="small"
-        @click="toggleQuote"
-      >
-        <i class="el-icon-quote" />
-      </el-button>
-    </el-tooltip>
+    <div class="row" passive>
+      <ButtonGroup style="flex: 1;">
+        <Button
+          first
+          :type="richTextAttrs.bulletList ? 'primary' : 'default'"
+          style="flex: 1;"
+          v-tooltip="t('editor.text.list.bullet')"
+          @click="emitRichTextCommand('bulletList')"
+        ><IconList /></Button>
+        <Popover trigger="click" v-model:value="bulletListPanelVisible">
+          <template #content>
+            <div class="list-wrap">
+              <ul class="list" 
+                v-for="item in bulletListStyleTypeOption" 
+                :key="item" 
+                :style="{ listStyleType: item }"
+                @click="emitRichTextCommand('bulletList', item)"
+              >
+                <li class="list-item" v-for="key in 3" :key="key"><span></span></li>
+              </ul>
+            </div>
+          </template>
+          <Button last class="popover-btn"><IconDown /></Button>
+        </Popover>
+      </ButtonGroup>
+      <div style="width: 10px;"></div>
+      <ButtonGroup style="flex: 1;" passive>
+        <Button
+          first
+          :type="richTextAttrs.orderedList ? 'primary' : 'default'"
+          style="flex: 1;"
+          v-tooltip="t('editor.text.list.ordered')"
+          @click="emitRichTextCommand('orderedList')"
+        ><IconOrderedList /></Button>
+        <Popover trigger="click" v-model:value="orderedListPanelVisible">
+          <template #content>
+            <div class="list-wrap">
+              <ul class="list" 
+                v-for="item in orderedListStyleTypeOption" 
+                :key="item" 
+                :style="{ listStyleType: item }"
+                @click="emitRichTextCommand('orderedList', item)"
+              >
+                <li class="list-item" v-for="key in 3" :key="key"><span></span></li>
+              </ul>
+            </div>
+          </template>
+          <Button last class="popover-btn"><IconDown /></Button>
+        </Popover>
+      </ButtonGroup>
+    </div>
 
-    <el-tooltip :content="$t('editor.text.clear')" placement="top">
-      <el-button size="small" @click="clearFormat">
-        <i class="el-icon-format-clear" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.formatPainter')" placement="top">
-      <el-button
-        :type="isFormatPainterActive ? 'primary' : 'default'"
-        size="small"
-        @click="toggleFormatPainter"
-        @dblclick="activateFormatPainter"
-      >
-        <i class="el-icon-format-painter" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.link.title')" placement="top">
-      <el-button
-        :type="hasLink ? 'primary' : 'default'"
-        size="small"
-        @click="toggleLink"
-      >
-        <i class="el-icon-link" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.align.left')" placement="top">
-      <el-button
-        :type="isLeftAligned ? 'primary' : 'default'"
-        size="small"
-        @click="alignLeft"
-      >
-        <i class="el-icon-align-left" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.align.center')" placement="top">
-      <el-button
-        :type="isCenterAligned ? 'primary' : 'default'"
-        size="small"
-        @click="alignCenter"
-      >
-        <i class="el-icon-align-center" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.align.right')" placement="top">
-      <el-button
-        :type="isRightAligned ? 'primary' : 'default'"
-        size="small"
-        @click="alignRight"
-      >
-        <i class="el-icon-align-right" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.align.justify')" placement="top">
-      <el-button
-        :type="isJustified ? 'primary' : 'default'"
-        size="small"
-        @click="alignJustify"
-      >
-        <i class="el-icon-align-justify" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.list.bullet')" placement="top">
-      <el-button
-        :type="isBulletList ? 'primary' : 'default'"
-        size="small"
-        @click="toggleBulletList"
-      >
-        <i class="el-icon-bullet-list" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.list.ordered')" placement="top">
-      <el-button
-        :type="isOrderedList ? 'primary' : 'default'"
-        size="small"
-        @click="toggleOrderedList"
-      >
-        <i class="el-icon-ordered-list" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.indent.increase')" placement="top">
-      <el-button size="small" @click="increaseIndent">
-        <i class="el-icon-indent-increase" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.indent.decrease')" placement="top">
-      <el-button size="small" @click="decreaseIndent">
-        <i class="el-icon-indent-decrease" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.indent.firstLine.increase')" placement="top">
-      <el-button size="small" @click="increaseFirstLineIndent">
-        <i class="el-icon-first-line-indent-increase" />
-      </el-button>
-    </el-tooltip>
-
-    <el-tooltip :content="$t('editor.text.indent.firstLine.decrease')" placement="top">
-      <el-button size="small" @click="decreaseFirstLineIndent">
-        <i class="el-icon-first-line-indent-decrease" />
-      </el-button>
-    </el-tooltip>
+    <div class="row">
+      <ButtonGroup style="flex: 1;" passive>
+        <Button first style="flex: 1;" v-tooltip="t('editor.text.indent.decrease')" @click="emitRichTextCommand('indent', '-1')"><IconIndentLeft /></Button>
+        <Popover trigger="click" v-model:value="indentLeftPanelVisible">
+          <template #content>
+            <PopoverMenuItem @click="emitRichTextCommand('textIndent', '-1')">{{ t('editor.text.indent.firstLine.decrease') }}</PopoverMenuItem>
+          </template>
+          <Button last class="popover-btn"><IconDown /></Button>
+        </Popover>
+      </ButtonGroup>
+      <div style="width: 10px;"></div>
+      <ButtonGroup style="flex: 1;" passive>
+        <Button first style="flex: 1;" v-tooltip="t('editor.text.indent.increase')" @click="emitRichTextCommand('indent', '+1')"><IconIndentRight /></Button>
+        <Popover trigger="click" v-model:value="indentRightPanelVisible">
+          <template #content>
+            <PopoverMenuItem @click="emitRichTextCommand('textIndent', '+1')">{{ t('editor.text.indent.firstLine.increase') }}</PopoverMenuItem>
+          </template>
+          <Button last class="popover-btn"><IconDown /></Button>
+        </Popover>
+      </ButtonGroup>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore } from '@/store'
 import emitter, { EmitterEvents } from '@/utils/emitter'
 import { FONTS } from '@/configs/font'
 import useTextFormatPainter from '@/hooks/useTextFormatPainter'
 import message from '@/utils/message'
+import { useI18n } from 'vue-i18n'
 
 import TextColorButton from '@/components/TextColorButton.vue'
 import CheckboxButton from '@/components/CheckboxButton.vue'
@@ -242,7 +268,42 @@ import RadioButton from '@/components/RadioButton.vue'
 import RadioGroup from '@/components/RadioGroup.vue'
 import PopoverMenuItem from '@/components/PopoverMenuItem.vue'
 
+const { t } = useI18n()
 const { richTextAttrs, textFormatPainter } = storeToRefs(useMainStore())
+
+// Create localized font options
+const fontOptions = computed(() => {
+  return FONTS.map(font => {
+    // These fonts should keep their original names in all languages
+    const keepOriginalFonts = ['MiSans'];
+    if (keepOriginalFonts.includes(font.value)) return font;
+    
+    // Handle special font names that contain special characters (like "PL")
+    let translationKey = '';
+    if (font.value === '') {
+      translationKey = 'editor.fonts.default';
+    } else if (font.value === 'WenDingPLKaiTi') {
+      translationKey = 'editor.fonts.wenDingPLKaiTi';
+    } else {
+      // Convert the font value to a camelCase key
+      const key = font.value.charAt(0).toLowerCase() + font.value.slice(1);
+      translationKey = `editor.fonts.${key}`;
+    }
+    
+    // Try to get the translation, fall back to original label if not found
+    const translatedLabel = t(translationKey);
+    
+    // If the translation key doesn't exist, it will return the key itself
+    // or if we're in Chinese locale, just use the original label
+    const isTranslationMissing = translationKey === translatedLabel;
+    const label = isTranslationMissing ? font.label : translatedLabel;
+    
+    return {
+      ...font,
+      label
+    };
+  });
+})
 
 const { toggleTextFormatPainter } = useTextFormatPainter()
 
@@ -274,7 +335,7 @@ const openLinkPopover = () => {
 }
 const updateLink = (link?: string) => {
   const linkRegExp = /^(https?):\/\/[\w\-]+(\.[\w\-]+)+([\w\-.,@?^=%&:\/~+#]*[\w\-@?^=%&\/~+#])?$/
-  if (!link || !linkRegExp.test(link)) return message.error('不是正确的网页链接地址')
+  if (!link || !linkRegExp.test(link)) return message.error(t('editor.text.link.error'))
 
   emitRichTextCommand('link', link)
   linkPopoverVisible.value = false
@@ -283,127 +344,6 @@ const updateLink = (link?: string) => {
 const removeLink = () => {
   emitRichTextCommand('link')
   linkPopoverVisible.value = false
-}
-
-const fontSearch = ref('')
-const sizeSearch = ref('')
-const color = ref('')
-const highlight = ref('')
-const isBold = ref(false)
-const isItalic = ref(false)
-const isUnderline = ref(false)
-const isStrikethrough = ref(false)
-const isSuperscript = ref(false)
-const isSubscript = ref(false)
-const isCode = ref(false)
-const isQuote = ref(false)
-const isFormatPainterActive = ref(false)
-const hasLink = ref(false)
-const isLeftAligned = ref(false)
-const isCenterAligned = ref(false)
-const isRightAligned = ref(false)
-const isJustified = ref(false)
-const isBulletList = ref(false)
-const isOrderedList = ref(false)
-
-const toggleBold = () => {
-  isBold.value = !isBold.value
-}
-
-const toggleItalic = () => {
-  isItalic.value = !isItalic.value
-}
-
-const toggleUnderline = () => {
-  isUnderline.value = !isUnderline.value
-}
-
-const toggleStrikethrough = () => {
-  isStrikethrough.value = !isStrikethrough.value
-}
-
-const toggleSuperscript = () => {
-  isSuperscript.value = !isSuperscript.value
-}
-
-const toggleSubscript = () => {
-  isSubscript.value = !isSubscript.value
-}
-
-const toggleCode = () => {
-  isCode.value = !isCode.value
-}
-
-const toggleQuote = () => {
-  isQuote.value = !isQuote.value
-}
-
-const clearFormat = () => {
-  // 清除格式的实现
-}
-
-const toggleFormatPainter = () => {
-  isFormatPainterActive.value = !isFormatPainterActive.value
-}
-
-const activateFormatPainter = () => {
-  isFormatPainterActive.value = true
-}
-
-const toggleLink = () => {
-  hasLink.value = !hasLink.value
-}
-
-const alignLeft = () => {
-  isLeftAligned.value = true
-  isCenterAligned.value = false
-  isRightAligned.value = false
-  isJustified.value = false
-}
-
-const alignCenter = () => {
-  isLeftAligned.value = false
-  isCenterAligned.value = true
-  isRightAligned.value = false
-  isJustified.value = false
-}
-
-const alignRight = () => {
-  isLeftAligned.value = false
-  isCenterAligned.value = false
-  isRightAligned.value = true
-  isJustified.value = false
-}
-
-const alignJustify = () => {
-  isLeftAligned.value = false
-  isCenterAligned.value = false
-  isRightAligned.value = false
-  isJustified.value = true
-}
-
-const toggleBulletList = () => {
-  isBulletList.value = !isBulletList.value
-}
-
-const toggleOrderedList = () => {
-  isOrderedList.value = !isOrderedList.value
-}
-
-const increaseIndent = () => {
-  // 增加缩进的实现
-}
-
-const decreaseIndent = () => {
-  // 减少缩进的实现
-}
-
-const increaseFirstLineIndent = () => {
-  // 增加首行缩进的实现
-}
-
-const decreaseFirstLineIndent = () => {
-  // 减少首行缩进的实现
 }
 </script>
 
