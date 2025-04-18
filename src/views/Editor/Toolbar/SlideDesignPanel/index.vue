@@ -305,6 +305,7 @@
 import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
+import api from "@/services"
 import type { 
   Gradient,
   GradientType,
@@ -434,7 +435,10 @@ const updateImageBackground = (props: Partial<SlideBackgroundImage>) => {
 const uploadBackgroundImage = (files: FileList) => {
   const imageFile = files[0]
   if (!imageFile) return
-  getImageDataURL(imageFile).then(dataURL => updateImageBackground({ src: dataURL }))
+  const formData = new FormData()
+  formData.append('files', imageFile)
+  api.batchUpload(formData).then(res => updateImageBackground(res.data[0].url))
+  // getImageDataURL(imageFile).then(dataURL => updateImageBackground({ src: dataURL }))
 }
 
 // 应用当前页背景到全部页面

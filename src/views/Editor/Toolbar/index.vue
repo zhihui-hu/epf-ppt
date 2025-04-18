@@ -1,11 +1,6 @@
 <template>
   <div class="toolbar">
-    <Tabs 
-      :tabs="currentTabs" 
-      :value="toolbarState" 
-      card 
-      @update:value="key => setToolbarState(key as ToolbarStates)"
-    />
+    <Tabs :tabs="currentTabs" :value="toolbarState" card @update:value="key => setToolbarState(key as ToolbarStates)" />
     <div class="content">
       <component :is="currentPanelComponent"></component>
     </div>
@@ -54,28 +49,27 @@ const elementTabs = computed<ElementTabs[]>(() => {
     { label: t('editor.toolbar.animation'), key: ToolbarStates.EL_ANIMATION },
   ]
 })
-const slideTabs = [
+const slideTabs = computed<ElementTabs[]>(() => [
   { label: t('editor.toolbar.design'), key: ToolbarStates.SLIDE_DESIGN },
   { label: t('editor.toolbar.transition'), key: ToolbarStates.SLIDE_ANIMATION },
   { label: t('editor.toolbar.animation'), key: ToolbarStates.EL_ANIMATION },
-]
-const multiSelectTabs = [
+])
+const multiSelectTabs = computed<ElementTabs[]>(() => [
   { label: t('editor.toolbar.styleMultiple'), key: ToolbarStates.MULTI_STYLE },
   { label: t('editor.toolbar.positionMultiple'), key: ToolbarStates.MULTI_POSITION },
-]
-
+])
 const setToolbarState = (value: ToolbarStates) => {
   mainStore.setToolbarState(value)
 }
 
 const currentTabs = computed(() => {
-  if (!activeElementIdList.value.length) return slideTabs
+  if (!activeElementIdList.value.length) return slideTabs.value.map(tab => ({ ...tab, label: t(tab.label) }))
   else if (activeElementIdList.value.length > 1) {
-    if (!activeGroupElementId.value) return multiSelectTabs
+    if (!activeGroupElementId.value) return multiSelectTabs.value.map(tab => ({ ...tab, label: t(tab.label) }))
 
     const activeGroupElement = activeElementList.value.find(item => item.id === activeGroupElementId.value)
     if (activeGroupElement) return elementTabs.value
-    return multiSelectTabs
+    return multiSelectTabs.map(tab => ({ ...tab, label: t(tab.label) }))
   }
   return elementTabs.value
 })
@@ -109,6 +103,7 @@ const currentPanelComponent = computed(() => {
   display: flex;
   flex-direction: column;
 }
+
 .content {
   padding: 12px;
   font-size: 13px;

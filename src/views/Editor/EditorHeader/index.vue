@@ -1,15 +1,16 @@
 <template>
   <div class="editor-header">
+
     <div class="save-thumbnails-view">
-      <div class="thumbnails" ref="pdfReportRef">
+      <div v-if="report.report" class="thumbnails" ref="pdfReportRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
-          v-for="(slide, index) in zhSlides" :key="slide.id" :slide="slide" :size="1600" />
+          v-for="(slide, index) in report.report.slides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
     </div>
     <div class="save-thumbnails-view">
-      <div class="thumbnails" ref="pdfReportEnRef">
+      <div v-if="report.reportUs" class="thumbnails" ref="pdfReportEnRef">
         <ThumbnailSlide class="thumbnail" :class="{ 'break-page': (index + 1) % 1 === 0 }"
-          v-for="(slide, index) in enSlides" :key="slide.id" :slide="slide" :size="1600" />
+          v-for="(slide, index) in report.reportUs.slides" :key="slide.id" :slide="slide" :size="1600" />
       </div>
     </div>
     <div class="left">
@@ -147,11 +148,9 @@ const hotkeyDrawerVisible = ref(false)
 const editingTitle = ref(false)
 const titleInputRef = ref<InstanceType<typeof Input>>()
 const titleValue = ref('')
-const report = ref<any>()
+const report = ref<any>({})
 const pdfReportRef = ref<HTMLDivElement>()
 const pdfReportEnRef = ref<HTMLDivElement>()
-const zhSlides = ref([])
-const enSlides = ref([])
 
 onMounted(() => nextTick(init))
 const currentJSON = computed(() => {
@@ -167,11 +166,13 @@ const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
     const dataParams = JSON.parse((params.get('data')))
-    console.log(dataParams)
     const lang = params.get('lang')
     locale.value = lang
     report.value = dataParams
-    setCurrentPPT(lang)
+    console.log("report===========", report.value)
+    console.log("report.value.report===========", report.value.report.slides)
+    console.log("report.value.reportUs===========", report.value.reportUs.slides)
+    setCurrentPPT(lang) 
   } catch (error) {
     console.log(error)
   }
@@ -186,7 +187,6 @@ const setCurrentPPT = (lang: string) => {
 
 const handleSaveReport = async () => {
   exporting.value = true
-
   try {
     // 保存当前状态到report对象
     const json = JSON.parse(JSON.stringify(currentJSON.value))
@@ -195,8 +195,7 @@ const handleSaveReport = async () => {
     } else {
       report.value.reportUs = json
     }
-    enSlides.value = report.value.reportUs.slides
-    zhSlides.value = report.value.report.slides
+
     await nextTick()
 
     const pageSize = {
@@ -207,7 +206,7 @@ const handleSaveReport = async () => {
 
     // 生成中文版本PDF
     let zhPDFBlob: Blob | null = null
-    if (pdfReportRef.value) {
+    if (pdfReportRef.value && report.value.report.slides.length > 0) {
       zhPDFBlob = await generatePDF(pdfReportRef.value, pageSize)
       // 生成URL并立即打开预览
       // const url = URL.createObjectURL(zhPDFBlob)
@@ -218,7 +217,7 @@ const handleSaveReport = async () => {
 
     // 生成英文版本PDF
     let enPDFBlob: Blob | null = null
-    if (pdfReportEnRef.value && enSlides.value.length > 0) {
+    if (pdfReportEnRef.value && report.value.reportUs.slides.length > 0) {
       enPDFBlob = await generatePDF(pdfReportEnRef.value, pageSize)
       // 生成URL并立即打开预览
       // const url = URL.createObjectURL(enPDFBlob)

@@ -9,7 +9,7 @@
         @click="updateTurningMode(item.value)"
       >
         <div :class="['animation-block', item.value]"></div>
-        <div class="animation-text">{{item.label}}</div>
+        <div class="animation-text">{{ t(item.label) }}</div>
       </div>
     </div>
     <Button style="width: 100%;" @click="applyAllSlide()">{{ t('editor.theme.applyAll') }}</Button>

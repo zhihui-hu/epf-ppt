@@ -12,13 +12,13 @@
             :tabs="tabs" 
             v-model:value="activeTab" 
             :tabsStyle="{ marginBottom: '20px' }" 
-            :tabStyle="{ width: '33.333%' }" 
+            :tabStyle="{ width: '20%' }" 
             spaceAround
           />
           <template v-for="key in animationTypes">
             <div :class="['animation-pool', key]" :key="key" v-if="activeTab === key">
               <div class="pool-type" :key="effect.name" v-for="effect in animations[key]">
-                <div class="type-title">{{effect.name}}：</div>
+                <div class="type-title">{{ t(effect.name) }}：</div>
                 <div class="pool-item-wrapper">
                   <div 
                     class="pool-item" 
@@ -34,7 +34,7 @@
                         `${ANIMATION_CLASS_PREFIX}fast`,
                         hoverPreviewAnimation === item.value && `${ANIMATION_CLASS_PREFIX}${item.value}`,
                       ]"
-                    >{{item.name}}</div>
+                    >{{ t(item.name) }}</div>
                   </div>
                 </div>
               </div>
@@ -148,17 +148,17 @@ const { t } = useI18n()
 const animationEffects: { [key: string]: string } = {}
 for (const effect of ENTER_ANIMATIONS) {
   for (const animation of effect.children) {
-    animationEffects[animation.value] = animation.name
+    animationEffects[animation.value] = t(animation.name)
   }
 }
 for (const effect of EXIT_ANIMATIONS) {
   for (const animation of effect.children) {
-    animationEffects[animation.value] = animation.name
+    animationEffects[animation.value] = t(animation.name)
   }
 }
 for (const effect of ATTENTION_ANIMATIONS) {
   for (const animation of effect.children) {
-    animationEffects[animation.value] = animation.name
+    animationEffects[animation.value] = t(animation.name)
   }
 }
 
@@ -168,18 +168,25 @@ interface TabItem {
   color: string,
 }
 
-const animationTypes: AnimationType[] = ['in', 'out', 'attention']
+const animationTypes: AnimationType[] = ['bounce', 'fade', 'rotate', 'zoom', 'slide', 'flip', 'back', 'lightSpeed', 'shake', 'other']
 
 const slidesStore = useSlidesStore()
 const { handleElement, handleElementId } = storeToRefs(useMainStore())
 const { currentSlide, formatedAnimations, currentSlideAnimations } = storeToRefs(slidesStore)
 
 const tabs: TabItem[] = [
-  { key: 'in', label: t('editor.animation.types.in'), color: '#68a490' },
-  { key: 'out', label: t('editor.animation.types.out'), color: '#d86344' },
-  { key: 'attention', label: t('editor.animation.types.attention'), color: '#e8b76a' },
+  { key: 'bounce', label: t('editor.animation.types.bounce'), color: '#68a490' },
+  { key: 'fade', label: t('editor.animation.types.fade'), color: '#d86344' },
+  { key: 'rotate', label: t('editor.animation.types.rotate'), color: '#e8b76a' },
+  { key: 'zoom', label: t('editor.animation.types.zoom'), color: '#68a490' },
+  { key: 'slide', label: t('editor.animation.types.slide'), color: '#d86344' },
+  { key: 'flip', label: t('editor.animation.types.flip'), color: '#e8b76a' },
+  { key: 'back', label: t('editor.animation.types.back'), color: '#68a490' },
+  { key: 'lightSpeed', label: t('editor.animation.types.lightSpeed'), color: '#d86344' },
+  { key: 'shake', label: t('editor.animation.types.shake'), color: '#e8b76a' },
+  { key: 'other', label: t('editor.animation.types.other'), color: '#68a490' },
 ]
-const activeTab = ref('in')
+const activeTab = ref('bounce')
 const animateIn = ref(false)
 watch(() => handleElementId.value, () => {
   animationPoolVisible.value = false
@@ -351,9 +358,16 @@ const openAnimationPool = (elementId: string) => {
 }
 
 const animations = {
-  in: ENTER_ANIMATIONS,
-  out: EXIT_ANIMATIONS,
-  attention: ATTENTION_ANIMATIONS,
+  bounce: ENTER_ANIMATIONS.filter(anim => anim.type === 'bounce'),
+  fade: ENTER_ANIMATIONS.filter(anim => anim.type === 'fade'),
+  rotate: ENTER_ANIMATIONS.filter(anim => anim.type === 'rotate'),
+  zoom: ENTER_ANIMATIONS.filter(anim => anim.type === 'zoom'),
+  slide: ENTER_ANIMATIONS.filter(anim => anim.type === 'slide'),
+  flip: ENTER_ANIMATIONS.filter(anim => anim.type === 'flip'),
+  back: ENTER_ANIMATIONS.filter(anim => anim.type === 'back'),
+  lightSpeed: ENTER_ANIMATIONS.filter(anim => anim.type === 'lightSpeed'),
+  shake: ATTENTION_ANIMATIONS.filter(anim => anim.type === 'shake'),
+  other: ATTENTION_ANIMATIONS.filter(anim => anim.type === 'other'),
 }
 </script>
 
