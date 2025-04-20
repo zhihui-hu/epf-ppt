@@ -279,7 +279,7 @@ export default {
         increase: 'Increase size',
         decrease: 'Decrease size'
       },
-      color: 'Text color',
+      color: 'Text Color',
       highlight: 'Text highlight',
       bold: 'Bold',
       italic: 'Italic',
@@ -419,7 +419,7 @@ export default {
       autoplay: 'Autoplay'
     },
     background: {
-      fill: 'Background Fill',
+      fill: 'Fill Color',
       solid: 'Solid Fill',
       image: 'Image Fill',
       gradient: 'Gradient Fill',
@@ -634,8 +634,7 @@ export default {
     },
     toolbar: {
       style: 'Style',
-      symbol: 'Symbol',
-      position: 'Position',
+      position: 'Layout',
       animation: 'Animation',
       design: 'Design',
       transition: 'Transition',
@@ -764,7 +763,7 @@ export default {
     editor: {
       title: 'Mobile Editor',
       save: 'Save',
-      preview: 'Preview',
+      preview: 'Exit Edit',
       play: 'Play',
       thumbnails: 'Thumbnails',
     },
@@ -772,13 +771,13 @@ export default {
       title: 'Presentation',
       next: 'Next',
       prev: 'Previous',
-      exit: 'Exit',
+      exit: 'Exit Play',
       thumbnails: 'Thumbnails',
     },
     preview: {
       title: 'Preview',
-      play: 'Play',
       edit: 'Edit',
+      play: 'Play',
     },
   },
   hotkey: {

@@ -46,7 +46,7 @@
 
     <template v-if="toolVisible">
       <div class="header">
-        <div class="back" @click="changeMode('preview')"><IconLogout /> 退出播放</div>
+        <div class="back" @click="changeMode('preview')"><IconLogout /> {{ t('mobile.player.exit') }}</div>
       </div>
       <MobileThumbnails class="thumbnails" />
     </template>
@@ -59,6 +59,7 @@ import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import type { Mode } from '@/types/mobile'
 import useSlidesWithTurningMode from '../Screen/hooks/useSlidesWithTurningMode'
+import { useI18n } from 'vue-i18n'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import MobileThumbnails from './MobileThumbnails.vue'
@@ -67,6 +68,7 @@ defineProps<{
   changeMode: (mode: Mode) => void
 }>()
 
+const { t } = useI18n()
 const slidesStore = useSlidesStore()
 const { slides, slideIndex, viewportRatio } = storeToRefs(slidesStore)
 

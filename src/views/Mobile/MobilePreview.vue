@@ -10,9 +10,9 @@
       </div>
     </div>
     <div class="menu">
-      <div class="menu-item" @click="changeMode('editor')"><IconEdit class="icon" /> 编辑</div>
+      <div class="menu-item" @click="changeMode('editor')"><IconEdit class="icon" /> {{ t('mobile.preview.edit') }}</div>
       <Divider type="vertical" style="height: 30px;" />
-      <div class="menu-item" @click="changeMode('player')"><IconFullScreenPlay class="icon" /> 播放</div>
+      <div class="menu-item" @click="changeMode('player')"><IconFullScreenPlay class="icon" /> {{ t('mobile.preview.play') }}</div>
     </div>
   </div>
 </template>
@@ -23,6 +23,7 @@ import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import useLoadSlides from '@/hooks/useLoadSlides'
 import type { Mode } from '@/types/mobile'
+import { useI18n } from 'vue-i18n'
 
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import Divider from '@/components/Divider.vue'
@@ -31,6 +32,7 @@ defineProps<{
   changeMode: (mode: Mode) => void
 }>()
 
+const { t } = useI18n()
 const { slides } = storeToRefs(useSlidesStore())
 const { slidesLoadLimit } = useLoadSlides()
 

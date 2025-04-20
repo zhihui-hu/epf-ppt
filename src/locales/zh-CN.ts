@@ -174,6 +174,7 @@ export default {
       fitToScreen: '适应屏幕（Ctrl + 0）',
       fitToScreenText: '适应屏幕',
       size: '画布尺寸',
+      newSlide: '新幻灯片',
     },
     table: {
       title: '选择表格大小：{size}',
@@ -393,7 +394,7 @@ export default {
       swapDirection: '交换方向'
     },
     background: {
-      fill: '背景填充',
+      fill: '填充色',
       solid: '纯色填充',
       image: '图片填充',
       gradient: '渐变填充',
@@ -608,8 +609,8 @@ export default {
     },
     toolbar: {
       style: '样式',
+      position: '布局',
       symbol: '符号',
-      position: '位置',
       animation: '动画',
       design: '设计',
       transition: '切换',
@@ -634,7 +635,7 @@ export default {
       group: '组合',
     },
     elementType: {
-      text: '文本',
+      text: '文字',
       image: '图片',
       shape: '形状',
       line: '线条',
@@ -774,7 +775,7 @@ export default {
     editor: {
       title: '移动端编辑器',
       save: '保存',
-      preview: '预览',
+      preview: '退出编辑',
       play: '播放',
       thumbnails: '缩略图',
     },
@@ -782,13 +783,13 @@ export default {
       title: '演示播放',
       next: '下一页',
       prev: '上一页',
-      exit: '退出',
+      exit: '退出播放',
       thumbnails: '缩略图',
     },
     preview: {
       title: '预览',
-      play: '播放',
       edit: '编辑',
+      play: '播放',
     },
   },
   hotkey: {
