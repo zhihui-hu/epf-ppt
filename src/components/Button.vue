@@ -51,7 +51,7 @@ const handleClick = () => {
   line-height: 32px;
   outline: 0;
   font-size: 13px;
-  padding: 0 15px;
+  padding: 0 10px;
   text-align: center;
   color: $textColor;
   border-radius: $borderRadius;

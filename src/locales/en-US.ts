@@ -174,6 +174,7 @@ export default {
       fitToScreen: 'Fit to Screen (Ctrl + 0)',
       fitToScreenText: 'Fit to Screen',
       size: 'Canvas Size',
+      newSlide:'new slide'
     },
     table: {
       title: 'Select table size: {size}',
@@ -634,7 +635,7 @@ export default {
     },
     toolbar: {
       style: 'Style',
-      position: 'Layout',
+      position: 'Position',
       animation: 'Animation',
       design: 'Design',
       transition: 'Transition',

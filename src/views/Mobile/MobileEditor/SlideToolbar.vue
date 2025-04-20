@@ -9,19 +9,19 @@
     </div>
     <div class="toolbar">
       <ButtonGroup class="row">
-        <Button style="flex: 1;" @click="createSlide()"><IconPlus class="icon" /> {{ t('editor.canvas.newSlide') }}</Button>
+        <Button style="flex: 1;" @click="createSlide()"><IconPlus class="icon" /> {{t('editor.canvas.newSlide') }}</Button>
         <Button style="flex: 1;" @click="copyAndPasteSlide()"><IconCopy class="icon" /> {{ t('editor.edit.copy') }}</Button>
         <Button style="flex: 1;" @click="deleteSlide()"><IconDelete class="icon" /> {{ t('common.delete') }}</Button>
       </ButtonGroup>
       <ButtonGroup class="row">
-        <Button style="flex: 1;" @click="insertTextElement()"><IconFontSize class="icon" /> {{ t('elementType.text') }}</Button>
+        <Button style="flex: 1;" @click="insertTextElement()"><IconFontSize class="icon" /> {{ t('editor.elementType.text') }}</Button>
         <Button style="flex: 1;">
           <FileInput @change="files => insertImageElement(files)">
-            <IconPicture class="icon" />{{ t('elementType.image') }}
+            <IconPicture class="icon" />{{ t('editor.elementType.image') }}
           </FileInput>
         </Button>
-        <Button style="flex: 1;" @click="insertShapeElement('square')"><IconSquare class="icon" /> {{ t('elementType.shape') }}</Button>
-        <Button style="flex: 1;" @click="insertShapeElement('round')"><IconRound class="icon" /> {{ t('elementType.shape') }}</Button>
+        <Button style="flex: 1;" @click="insertShapeElement('square')"><IconSquare class="icon" /> {{ t('editor.elementType.shape') }}</Button>
+        <Button style="flex: 1;" @click="insertShapeElement('round')"><IconRound class="icon" /> {{ t('editor.elementType.shape') }}</Button>
       </ButtonGroup>
     </div>
 

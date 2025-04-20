@@ -213,7 +213,7 @@ const touchEndListener = (e: TouchEvent) => {
   width: 100%;
   height: 40px;
   line-height: 40px;
-  padding: 0 15px;
+  padding: 0 10px;
   position: absolute;
   top: 0;
   left: 0;

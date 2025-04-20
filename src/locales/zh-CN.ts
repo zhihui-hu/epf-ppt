@@ -174,7 +174,7 @@ export default {
       fitToScreen: '适应屏幕（Ctrl + 0）',
       fitToScreenText: '适应屏幕',
       size: '画布尺寸',
-      newSlide: '新幻灯片',
+      newSlide: '新建幻灯片',
     },
     table: {
       title: '选择表格大小：{size}',
@@ -609,7 +609,7 @@ export default {
     },
     toolbar: {
       style: '样式',
-      position: '布局',
+      position: '位置',
       symbol: '符号',
       animation: '动画',
       design: '设计',
