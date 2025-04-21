@@ -1,5 +1,5 @@
 <template>
-  <div class="slide-toolbar">
+  <div class="slide-toolbar" v-show="!exporting">
     <div class="remark">
       <textarea
         :value="remark"
@@ -24,7 +24,6 @@
         <Button style="flex: 1;" @click="insertShapeElement('round')"><IconRound class="icon" /> {{ t('editor.elementType.shape') }}</Button>
       </ButtonGroup>
     </div>
-
     <MobileThumbnails />
   </div>
 </template>
@@ -38,7 +37,8 @@ import useCreateElement from '@/hooks/useCreateElement'
 import { getImageDataURL } from '@/utils/image'
 import type { ShapePoolItem } from '@/configs/shapes'
 import { useI18n } from 'vue-i18n'
-
+import useImport from '@/hooks/useImport'
+import api from '@/services'
 import MobileThumbnails from '../MobileThumbnails.vue'
 import FileInput from '@/components/FileInput.vue'
 import Button from '@/components/Button.vue'
@@ -47,7 +47,7 @@ import ButtonGroup from '@/components/ButtonGroup.vue'
 const { t } = useI18n()
 const slidesStore = useSlidesStore()
 const { viewportRatio, currentSlide, viewportSize } = storeToRefs(slidesStore)
-
+const { importSpecificFile, importPPTXFile, exporting } = useImport()
 const { createSlide, copyAndPasteSlide, deleteSlide, } = useSlideHandler()
 const { createTextElement, createImageElement, createShapeElement } = useCreateElement()
 
@@ -65,7 +65,10 @@ const insertTextElement = () => {
 
 const insertImageElement = (files: FileList) => {
   if (!files || !files[0]) return
-  getImageDataURL(files[0]).then(dataURL => createImageElement(dataURL))
+  // getImageDataURL(files[0]).then(dataURL => createImageElement(dataURL))    
+  const formData = new FormData()
+  formData.append('files', files[0])
+  api.batchUpload(formData).then(res => createImageElement(res.data[0].url))        
 }
 
 const insertShapeElement = (type: 'square' | 'round') => {

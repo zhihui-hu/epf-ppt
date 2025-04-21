@@ -778,6 +778,10 @@ export default {
       preview: '退出编辑',
       play: '播放',
       thumbnails: '缩略图',
+      moreOptions: '更多选项',
+      basicOperations: '基础操作',
+      slideOperations: '幻灯片操作',
+      exportImage: '导出图片',
     },
     player: {
       title: '演示播放',

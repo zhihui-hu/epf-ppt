@@ -33,7 +33,7 @@ import { useMainStore, useSlidesStore } from '@/store'
 import type { PPTVideoElement } from '@/types/slides'
 import { getImageDataURL } from '@/utils/image'
 import useHistorySnapshot from '@/hooks/useHistorySnapshot'
-
+import api from '@/services'
 import FileInput from '@/components/FileInput.vue'
 import Button from '@/components/Button.vue'
 import Switch from '@/components/Switch.vue'
@@ -55,7 +55,10 @@ const updateVideo = (props: Partial<PPTVideoElement>) => {
 const setVideoPoster = (files: FileList) => {
   const imageFile = files[0]
   if (!imageFile) return
-  getImageDataURL(imageFile).then(dataURL => updateVideo({ poster: dataURL }))
+  // getImageDataURL(imageFile).then(dataURL => updateVideo({ poster: dataURL }))
+  const formData = new FormData()
+  formData.append('files', imageFile)
+  api.batchUpload(formData).then(res => updateVideo({ poster: res.data[0].url }))
 }
 </script>
 

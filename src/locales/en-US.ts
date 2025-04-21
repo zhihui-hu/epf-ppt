@@ -767,6 +767,10 @@ export default {
       preview: 'Exit Edit',
       play: 'Play',
       thumbnails: 'Thumbnails',
+      moreOptions: 'More Options',
+      basicOperations: 'Basic Operations',
+      slideOperations: 'Slide Operations',
+      exportImage: 'Export Image',
     },
     player: {
       title: 'Presentation',

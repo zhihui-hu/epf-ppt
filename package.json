@@ -1,10 +1,10 @@
 {
   "name": "ppt",
-  "version": "25.0421.0048",
+  "version": "25.0421.1658",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "preview": "vite preview",
     "build": "vite build",
     "type-check": "vue-tsc --build --force",

@@ -2,6 +2,7 @@ import { onMounted, onUnmounted, type Ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMainStore } from '@/store'
 import { getImageDataURL } from '@/utils/image'
+import api from '@/services'
 import { parseText2Paragraphs } from '@/utils/textParser'
 import useCreateElement from '@/hooks/useCreateElement'
 
@@ -23,7 +24,10 @@ export default (elementRef: Ref<HTMLElement | undefined>) => {
       if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
         const imageFile = item.getAsFile()
         if (imageFile) {
-          getImageDataURL(imageFile).then(dataURL => createImageElement(dataURL))
+          // getImageDataURL(imageFile).then(dataURL => createImageElement(dataURL))
+          const formData = new FormData()
+          formData.append('files', imageFile)
+          api.batchUpload(formData).then(res => createImageElement(res.data[0].url))
         }
         isImage = true
       }

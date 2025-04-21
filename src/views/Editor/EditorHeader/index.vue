@@ -121,7 +121,6 @@ import useImport from '@/hooks/useImport'
 import useSlideHandler from '@/hooks/useSlideHandler'
 import type { DialogForExportTypes } from '@/types/export'
 import { generatePDF } from '@/utils/print'
-
 import HotkeyDoc from './HotkeyDoc.vue'
 import FileInput from '@/components/FileInput.vue'
 import FullscreenSpin from '@/components/FullscreenSpin.vue'
@@ -134,7 +133,7 @@ import ButtonGroup from '@/components/ButtonGroup.vue'
 import ThumbnailSlide from '@/views/components/ThumbnailSlide/index.vue'
 import { useI18n } from 'vue-i18n';
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 const mainStore = useMainStore()
 const slidesStore = useSlidesStore()
 const { slides, viewportRatio, title, viewportSize, theme } = storeToRefs(slidesStore)
@@ -165,15 +164,14 @@ const currentJSON = computed(() => {
 const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
-    const dataParams = JSON.parse((params.get('data') || '{}'))
-    if (!dataParams) return
+    const dataParams = JSON.parse((params.get('data')))
     const lang = params.get('lang')
-    locale.value = lang!
+    locale.value = lang
     report.value = dataParams
     console.log("report===========", report.value)
-    console.log("中文===========", report.value.report.slides)
-    console.log("英文===========", report.value.reportUs.slides)
-    setCurrentPPT(lang!)
+    console.log("report.value.report===========", report.value.report.slides)
+    console.log("report.value.reportUs===========", report.value.reportUs.slides)
+    setCurrentPPT(lang) 
   } catch (error) {
     console.log(error)
   }
@@ -197,22 +195,54 @@ const handleSaveReport = async () => {
       report.value.reportUs = json
     }
 
-    // 发送数据到父组件（无需生成PDF）
+    await nextTick()
+
+    const pageSize = {
+      width: 1600,
+      height: 1600 * viewportRatio.value,
+      margin: 50,
+    }
+
+    // 生成中文版本PDF
+    let zhPDFBlob: Blob | null = null
+    if (pdfReportRef.value && report.value.report.slides.length > 0) {
+      zhPDFBlob = await generatePDF(pdfReportRef.value, pageSize)
+      // 生成URL并立即打开预览
+      // const url = URL.createObjectURL(zhPDFBlob)
+      // // 立即打开预览
+      // window.open(url, '_blank')
+
+    }
+
+    // 生成英文版本PDF
+    let enPDFBlob: Blob | null = null
+    if (pdfReportEnRef.value && report.value.reportUs.slides.length > 0) {
+      enPDFBlob = await generatePDF(pdfReportEnRef.value, pageSize)
+      // 生成URL并立即打开预览
+      // const url = URL.createObjectURL(enPDFBlob)
+      // // 立即打开预览
+      // window.open(url, '_blank')
+    }
+    const zhFile = new File([zhPDFBlob!], `${report.value.report.title}.pdf`, { type: 'application/pdf' });
+    const enFile = new File([enPDFBlob!], `${report.value.reportUs.title}.pdf`, { type: 'application/pdf' });
+    const formData = new FormData();
+    formData.append("files", zhFile);
+    formData.append("files", enFile);
+    const uploadRes = await api.batchUpload(formData);
+    console.log(JSON.stringify(uploadRes.data))
+    const message = uploadRes.data.map((it, index) => ({
+      ...it,
+      lang: index === 0 ? 'zh-CN' : 'en-US',
+      report: index === 0 ? report.value.report : report.value.reportUs,
+    }))
+    // 发送数据到父组件
     window.parent.postMessage({
       type: '_ppt_save_post',
-      message: JSON.stringify([
-        {
-          lang: 'zh-CN',
-          report: report.value.report,
-        },
-        {
-          lang: 'en-US',
-          report: report.value.reportUs,
-        }
-      ])
+      message: JSON.stringify(message)
     }, '*')
+
   } catch (error) {
-    console.error(t('editor.export.error'), error)
+    console.error('生成PDF失败:', error)
   } finally {
     exporting.value = false
   }

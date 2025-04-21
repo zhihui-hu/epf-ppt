@@ -6,7 +6,7 @@ import { getImageDataURL, isSVGString, svg2File } from '@/utils/image'
 import { isValidURL } from '@/utils/common'
 import useCreateElement from '@/hooks/useCreateElement'
 import useAddSlidesOrElements from '@/hooks/useAddSlidesOrElements'
-
+import api from '@/services'
 interface PasteTextClipboardDataOptions {
   onlySlide?: boolean
   onlyElements?: boolean
@@ -81,7 +81,10 @@ export default () => {
         // 尝试检查是否为SVG代码
         else if (isSVGString(clipboardData)) {
           const file = svg2File(clipboardData)
-          getImageDataURL(file).then(dataURL => createImageElement(dataURL))
+          // getImageDataURL(file).then(dataURL => createImageElement(dataURL))
+          const formData = new FormData()
+          formData.append('files', file)
+          api.batchUpload(formData).then(res => createImageElement(res.data[0].url))
         }
         // 普通文字
         else {

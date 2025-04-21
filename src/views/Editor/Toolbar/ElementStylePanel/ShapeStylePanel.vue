@@ -165,7 +165,7 @@ import Select from '@/components/Select.vue'
 import Popover from '@/components/Popover.vue'
 import GradientBar from '@/components/GradientBar.vue'
 import FileInput from '@/components/FileInput.vue'
-
+import api from '@/services'
 const mainStore = useMainStore()
 const slidesStore = useSlidesStore()
 const { handleElement, handleElementId, shapeFormatPainter } = storeToRefs(mainStore)
@@ -247,9 +247,15 @@ const updateGradientColors = (color: string) => {
 const uploadPattern = (files: FileList) => {
   const imageFile = files[0]
   if (!imageFile) return
-  getImageDataURL(imageFile).then(dataURL => {
-    pattern.value = dataURL
-    updateElement({ pattern: dataURL })
+  // getImageDataURL(imageFile).then(dataURL => {
+  //   pattern.value = dataURL
+  //   updateElement({ pattern: dataURL })
+  // })
+  const formData = new FormData()
+  formData.append('files', imageFile)
+  api.batchUpload(formData).then(res => {
+    pattern.value = res.data[0].url
+    updateElement({ pattern: res.data[0].url })
   })
 }
 
