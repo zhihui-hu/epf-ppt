@@ -302,7 +302,10 @@ const fontOptions = computed(() => {
       ...font,
       label
     };
-  });
+  }).map(it=>({
+    ...it,
+    label: t(`editor.fonts.${font.label}`),
+  }));
 })
 
 const { toggleTextFormatPainter } = useTextFormatPainter()

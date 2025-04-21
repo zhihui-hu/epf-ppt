@@ -101,6 +101,7 @@ onMounted(() => {
   const map: { [key: string]: string } = {}
   for (const item of FONTS) {
     map[item.value] = item.label
+    
   }
   fontMap.value = map
 })

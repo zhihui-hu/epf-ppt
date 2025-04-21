@@ -1,28 +1,19 @@
 <template>
   <div class="table-style-panel">
     <SelectGroup class="row">
-      <Select
-        style="width: 50%;"
-        :value="textAttrs.fontname"
-        search
-        :searchLabel="$t('editor.text.font.search')"
-        @update:value="value => updateTextAttrs({ fontname: value as string })"
-        :options="FONTS"
-      >
+      <Select style="width: 50%;" :value="textAttrs.fontname" search :searchLabel="$t('editor.text.font.search')"
+        @update:value="value => updateTextAttrs({ fontname: value as string })" :options="FONTS.map(font => ({
+          label: t(`editor.fonts.${font.label}`),
+          value: font.value
+        }))">
         <template #icon>
           <IconFontSize />
         </template>
       </Select>
-      <Select
-        style="width: 50%;"
-        :value="textAttrs.fontsize"
-        search
-        :searchLabel="$t('editor.text.size.search')"
-        @update:value="value => updateTextAttrs({ fontsize: value as string })"
-        :options="fontSizeOptions.map(item => ({
+      <Select style="width: 50%;" :value="textAttrs.fontsize" search :searchLabel="$t('editor.text.size.search')"
+        @update:value="value => updateTextAttrs({ fontsize: value as string })" :options="fontSizeOptions.map(item => ({
           label: item, value: item
-        }))"
-      >
+        }))">
         <template #icon>
           <IconAddText />
         </template>
@@ -32,10 +23,7 @@
     <ButtonGroup class="row" passive>
       <Popover trigger="click" style="width: 50%;">
         <template #content>
-          <ColorPicker
-            :modelValue="textAttrs.color"
-            @update:modelValue="value => updateTextAttrs({ color: value })"
-          />
+          <ColorPicker :modelValue="textAttrs.color" @update:modelValue="value => updateTextAttrs({ color: value })" />
         </template>
         <TextColorButton first v-tooltip="$t('editor.text.color')" :color="textAttrs.color">
           <IconText />
@@ -43,10 +31,8 @@
       </Popover>
       <Popover trigger="click" style="width: 50%;">
         <template #content>
-          <ColorPicker
-            :modelValue="textAttrs.backcolor"
-            @update:modelValue="value => updateTextAttrs({ backcolor: value })"
-          />
+          <ColorPicker :modelValue="textAttrs.backcolor"
+            @update:modelValue="value => updateTextAttrs({ backcolor: value })" />
         </template>
         <TextColorButton last v-tooltip="$t('editor.table.cellFill')" :color="textAttrs.backcolor">
           <IconFill />
@@ -55,42 +41,38 @@
     </ButtonGroup>
 
     <ButtonGroup class="row">
-      <CheckboxButton 
-        style="flex: 1;"
-        :checked="textAttrs.bold"
-        v-tooltip="$t('editor.text.bold')"
-        @click="updateTextAttrs({ bold: !textAttrs.bold })"
-      ><IconTextBold /></CheckboxButton>
-      <CheckboxButton 
-        style="flex: 1;"
-        :checked="textAttrs.em"
-        v-tooltip="$t('editor.text.italic')"
-        @click="updateTextAttrs({ em: !textAttrs.em })"
-      ><IconTextItalic /></CheckboxButton>
-      <CheckboxButton 
-        style="flex: 1;"
-        :checked="textAttrs.underline"
-        v-tooltip="$t('editor.text.underline')"
-        @click="updateTextAttrs({ underline: !textAttrs.underline })"
-      ><IconTextUnderline /></CheckboxButton>
-      <CheckboxButton 
-        style="flex: 1;"
-        :checked="textAttrs.strikethrough"
-        v-tooltip="$t('editor.text.strikethrough')"
-        @click="updateTextAttrs({ strikethrough: !textAttrs.strikethrough })"
-      ><IconStrikethrough /></CheckboxButton>
+      <CheckboxButton style="flex: 1;" :checked="textAttrs.bold" v-tooltip="$t('editor.text.bold')"
+        @click="updateTextAttrs({ bold: !textAttrs.bold })">
+        <IconTextBold />
+      </CheckboxButton>
+      <CheckboxButton style="flex: 1;" :checked="textAttrs.em" v-tooltip="$t('editor.text.italic')"
+        @click="updateTextAttrs({ em: !textAttrs.em })">
+        <IconTextItalic />
+      </CheckboxButton>
+      <CheckboxButton style="flex: 1;" :checked="textAttrs.underline" v-tooltip="$t('editor.text.underline')"
+        @click="updateTextAttrs({ underline: !textAttrs.underline })">
+        <IconTextUnderline />
+      </CheckboxButton>
+      <CheckboxButton style="flex: 1;" :checked="textAttrs.strikethrough" v-tooltip="$t('editor.text.strikethrough')"
+        @click="updateTextAttrs({ strikethrough: !textAttrs.strikethrough })">
+        <IconStrikethrough />
+      </CheckboxButton>
     </ButtonGroup>
 
-    <RadioGroup 
-      class="row" 
-      button-style="solid" 
-      :value="textAttrs.align"
-      @update:value="value => updateTextAttrs({ align: value as TextAlign })"
-    >
-      <RadioButton value="left" v-tooltip="$t('editor.text.align.left')" style="flex: 1;"><IconAlignTextLeft /></RadioButton>
-      <RadioButton value="center" v-tooltip="$t('editor.text.align.center')" style="flex: 1;"><IconAlignTextCenter /></RadioButton>
-      <RadioButton value="right" v-tooltip="$t('editor.text.align.right')" style="flex: 1;"><IconAlignTextRight /></RadioButton>
-      <RadioButton value="justify" v-tooltip="$t('editor.text.align.justify')" style="flex: 1;"><IconAlignTextBoth /></RadioButton>
+    <RadioGroup class="row" button-style="solid" :value="textAttrs.align"
+      @update:value="value => updateTextAttrs({ align: value as TextAlign })">
+      <RadioButton value="left" v-tooltip="$t('editor.text.align.left')" style="flex: 1;">
+        <IconAlignTextLeft />
+      </RadioButton>
+      <RadioButton value="center" v-tooltip="$t('editor.text.align.center')" style="flex: 1;">
+        <IconAlignTextCenter />
+      </RadioButton>
+      <RadioButton value="right" v-tooltip="$t('editor.text.align.right')" style="flex: 1;">
+        <IconAlignTextRight />
+      </RadioButton>
+      <RadioButton value="justify" v-tooltip="$t('editor.text.align.justify')" style="flex: 1;">
+        <IconAlignTextBoth />
+      </RadioButton>
     </RadioGroup>
 
     <Divider />
@@ -102,17 +84,25 @@
     <div class="row">
       <div style="width: 40%;">{{ $t('editor.table.rows') }}</div>
       <div class="set-count" style="width: 60%;">
-        <Button class="btn" :disabled="rowCount <= 1" @click="setTableRow(rowCount - 1)"><IconMinus /></Button>
-        <div class="count-text">{{rowCount}}</div>
-        <Button class="btn" :disabled="rowCount >= 30" @click="setTableRow(rowCount + 1)"><IconPlus /></Button>
+        <Button class="btn" :disabled="rowCount <= 1" @click="setTableRow(rowCount - 1)">
+          <IconMinus />
+        </Button>
+        <div class="count-text">{{ rowCount }}</div>
+        <Button class="btn" :disabled="rowCount >= 30" @click="setTableRow(rowCount + 1)">
+          <IconPlus />
+        </Button>
       </div>
     </div>
     <div class="row">
       <div style="width: 40%;">{{ $t('editor.table.columns') }}</div>
       <div class="set-count" style="width: 60%;">
-        <Button class="btn" :disabled="colCount <= 1" @click="setTableCol(colCount - 1)"><IconMinus /></Button>
-        <div class="count-text">{{colCount}}</div>
-        <Button class="btn" :disabled="colCount >= 30" @click="setTableCol(colCount + 1)"><IconPlus /></Button>
+        <Button class="btn" :disabled="colCount <= 1" @click="setTableCol(colCount - 1)">
+          <IconMinus />
+        </Button>
+        <div class="count-text">{{ colCount }}</div>
+        <Button class="btn" :disabled="colCount >= 30" @click="setTableCol(colCount + 1)">
+          <IconPlus />
+        </Button>
       </div>
     </div>
 
@@ -121,46 +111,28 @@
     <div class="row theme-switch">
       <div style="width: 60%;">{{ $t('editor.table.enableTheme') }}</div>
       <div class="switch-wrapper" style="width: 40%;">
-        <Switch 
-          :value="hasTheme" 
-          @update:value="value => toggleTheme(value)" 
-        />
+        <Switch :value="hasTheme" @update:value="value => toggleTheme(value)" />
       </div>
     </div>
 
     <template v-if="theme">
       <div class="row">
-        <Checkbox 
-          @update:value="value => updateTheme({ rowHeader: value })" 
-          :value="theme.rowHeader" 
-          style="flex: 1;"
-        >{{ $t('editor.table.rowHeader') }}</Checkbox>
-        <Checkbox 
-          @update:value="value => updateTheme({ rowFooter: value })" 
-          :value="theme.rowFooter" 
-          style="flex: 1;"
-        >{{ $t('editor.table.rowFooter') }}</Checkbox>
+        <Checkbox @update:value="value => updateTheme({ rowHeader: value })" :value="theme.rowHeader" style="flex: 1;">
+          {{ $t('editor.table.rowHeader') }}</Checkbox>
+        <Checkbox @update:value="value => updateTheme({ rowFooter: value })" :value="theme.rowFooter" style="flex: 1;">
+          {{ $t('editor.table.rowFooter') }}</Checkbox>
       </div>
       <div class="row">
-        <Checkbox 
-          @update:value="value => updateTheme({ colHeader: value })" 
-          :value="theme.colHeader" 
-          style="flex: 1;"
-        >{{ $t('editor.table.colHeader') }}</Checkbox>
-        <Checkbox 
-          @update:value="value => updateTheme({ colFooter: value })" 
-          :value="theme.colFooter" 
-          style="flex: 1;"
-        >{{ $t('editor.table.colFooter') }}</Checkbox>
+        <Checkbox @update:value="value => updateTheme({ colHeader: value })" :value="theme.colHeader" style="flex: 1;">
+          {{ $t('editor.table.colHeader') }}</Checkbox>
+        <Checkbox @update:value="value => updateTheme({ colFooter: value })" :value="theme.colFooter" style="flex: 1;">
+          {{ $t('editor.table.colFooter') }}</Checkbox>
       </div>
       <div class="row">
         <div style="width: 40%;">{{ $t('editor.table.themeColor') }}</div>
         <Popover trigger="click" style="width: 60%;">
           <template #content>
-            <ColorPicker
-              :modelValue="theme.color"
-              @update:modelValue="value => updateTheme({ color: value })"
-            />
+            <ColorPicker :modelValue="theme.color" @update:modelValue="value => updateTheme({ color: value })" />
           </template>
           <ColorButton :color="theme.color" />
         </Popover>
@@ -223,7 +195,7 @@ const minColCount = ref(0)
 
 watch(handleElement, () => {
   if (!handleElement.value || handleElement.value.type !== 'table') return
-  
+
   theme.value = handleElement.value.theme
   hasTheme.value = !!theme.value
 
@@ -341,10 +313,10 @@ const setTableRow = (value: number) => {
   if (value > rowCount) {
     const rowCells: TableCell[] = new Array(colCount.value).fill({ id: nanoid(10), colspan: 1, rowspan: 1, text: '' })
     const newTableCells: TableCell[][] = new Array(value - rowCount).fill(rowCells)
-  
+
     const tableCells: TableCell[][] = JSON.parse(JSON.stringify(_handleElement.data))
     tableCells.push(...newTableCells)
-  
+
     updateElement({ data: tableCells })
   }
   else {
@@ -367,7 +339,7 @@ const setTableCol = (value: number) => {
       item.push(...cells)
       return item
     })
-  
+
     const newColSizeList: number[] = new Array(value - colCount).fill(100)
     colSizeList.push(...newColSizeList)
   }
@@ -395,12 +367,15 @@ const setTableCol = (value: number) => {
   align-items: center;
   margin-bottom: 10px;
 }
+
 .theme-switch {
   margin-bottom: 18px;
 }
+
 .switch-wrapper {
   text-align: right;
 }
+
 .set-count {
   display: flex;
   justify-content: center;

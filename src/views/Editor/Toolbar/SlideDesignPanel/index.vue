@@ -2,50 +2,34 @@
   <div class="slide-design-panel">
     <div class="title">{{ $t('editor.background.fill') }}</div>
     <div class="row">
-      <Select 
-        style="flex: 1;" 
-        :value="background.type" 
-        @update:value="value => updateBackgroundType(value as 'gradient' | 'image' | 'solid')"
-        :options="[
+      <Select style="flex: 1;" :value="background.type"
+        @update:value="value => updateBackgroundType(value as 'gradient' | 'image' | 'solid')" :options="[
           { label: $t('editor.background.solid'), value: 'solid' },
           { label: $t('editor.background.image'), value: 'image' },
           { label: $t('editor.background.gradient'), value: 'gradient' },
-        ]"
-      />
+        ]" />
       <div style="width: 10px;"></div>
 
       <Popover trigger="click" v-if="background.type === 'solid'" style="flex: 1;">
         <template #content>
-          <ColorPicker
-            :modelValue="background.color"
-            @update:modelValue="color => updateBackground({ color })"
-          />
+          <ColorPicker :modelValue="background.color" @update:modelValue="color => updateBackground({ color })" />
         </template>
         <ColorButton :color="background.color || '#fff'" />
       </Popover>
 
-      <Select 
-        style="flex: 1;" 
-        :value="background.image?.size || 'cover'" 
+      <Select style="flex: 1;" :value="background.image?.size || 'cover'"
         @update:value="value => updateImageBackground({ size: value as SlideBackgroundImageSize })"
-        v-else-if="background.type === 'image'"
-        :options="[
+        v-else-if="background.type === 'image'" :options="[
           { label: $t('editor.background.contain'), value: 'contain' },
           { label: $t('editor.background.repeat'), value: 'repeat' },
           { label: $t('editor.background.cover'), value: 'cover' },
-        ]"
-      />
+        ]" />
 
-      <Select 
-        style="flex: 1;" 
-        :value="background.gradient?.type || ''" 
-        @update:value="value => updateGradientBackground({ type: value as GradientType })"
-        v-else
-        :options="[
+      <Select style="flex: 1;" :value="background.gradient?.type || ''"
+        @update:value="value => updateGradientBackground({ type: value as GradientType })" v-else :options="[
           { label: $t('editor.background.linear'), value: 'linear' },
           { label: $t('editor.background.radial'), value: 'radial' },
-        ]"
-      />
+        ]" />
     </div>
 
     <div class="background-image-wrapper" v-if="background.type === 'image'">
@@ -60,35 +44,24 @@
 
     <div class="background-gradient-wrapper" v-if="background.type === 'gradient'">
       <div class="row">
-        <GradientBar
-          :value="background.gradient?.colors || []"
-          :index="currentGradientIndex"
+        <GradientBar :value="background.gradient?.colors || []" :index="currentGradientIndex"
           @update:value="value => updateGradientBackground({ colors: value })"
-          @update:index="index => currentGradientIndex = index"
-        />
+          @update:index="index => currentGradientIndex = index" />
       </div>
       <div class="row">
         <div style="width: 40%;">{{ $t('editor.background.currentColor') }}：</div>
         <Popover trigger="click" style="width: 60%;">
           <template #content>
-            <ColorPicker
-              :modelValue="background.gradient!.colors[currentGradientIndex].color"
-              @update:modelValue="value => updateGradientBackgroundColors(value)"
-            />
+            <ColorPicker :modelValue="background.gradient!.colors[currentGradientIndex].color"
+              @update:modelValue="value => updateGradientBackgroundColors(value)" />
           </template>
           <ColorButton :color="background.gradient!.colors[currentGradientIndex].color" />
         </Popover>
       </div>
       <div class="row" v-if="background.gradient?.type === 'linear'">
         <div style="width: 40%;">{{ $t('editor.background.gradientAngle') }}：</div>
-        <Slider
-          :min="0"
-          :max="360"
-          :step="15"
-          :value="background.gradient.rotate || 0"
-          @update:value="value => updateGradientBackground({ rotate: value as number })"
-          style="width: 60%;"
-        />
+        <Slider :min="0" :max="360" :step="15" :value="background.gradient.rotate || 0"
+          @update:value="value => updateGradientBackground({ rotate: value as number })" style="width: 60%;" />
       </div>
     </div>
 
@@ -99,22 +72,20 @@
     <Divider />
 
     <div class="row">
-      <Select 
-        style="width: 100%;" 
-        :value="viewportRatio" 
-        @update:value="value => updateViewportRatio(value as number)"
+      <Select style="width: 100%;" :value="viewportRatio" @update:value="value => updateViewportRatio(value as number)"
         :options="[
           { label: $t('editor.viewport.wide169'), value: 0.5625 },
           { label: $t('editor.viewport.wide1610'), value: 0.625 },
           { label: $t('editor.viewport.standard43'), value: 0.75 },
           { label: $t('editor.viewport.paperA3A4'), value: 0.70710678 },
           { label: $t('editor.viewport.portraitA3A4'), value: 1.41421356 },
-        ]"
-      />
+        ]" />
     </div>
 
     <div class="row">
-      <div class="canvas-size">{{ $t('editor.canvas.size') }}：{{  viewportSize  }} × {{ toFixed(viewportSize * viewportRatio) }}</div>
+      <div class="canvas-size">{{ $t('editor.canvas.size') }}：{{ viewportSize }} × {{ toFixed(viewportSize *
+        viewportRatio)
+        }}</div>
     </div>
 
     <Divider />
@@ -129,23 +100,17 @@
     </div>
     <div class="row">
       <div style="width: 40%;">{{ $t('editor.theme.font') }}：</div>
-      <Select
-        style="width: 60%;"
-        :value="theme.fontName"
-        search
-        :searchLabel="$t('editor.text.font.search')"
-        @update:value="value => updateTheme({ fontName: value as string })"
-        :options="FONTS"
-      />
+      <Select style="width: 60%;" :value="theme.fontName" search :searchLabel="$t('editor.text.font.search')"
+        @update:value="value => updateTheme({ fontName: value as string })" :options="FONTS.map(font => ({
+          label: t(`editor.fonts.${font.label}`),
+          value: font.value
+        }))" />
     </div>
     <div class="row">
       <div style="width: 40%;">{{ $t('editor.theme.fontColor') }}：</div>
       <Popover trigger="click" style="width: 60%;">
         <template #content>
-          <ColorPicker
-            :modelValue="theme.fontColor"
-            @update:modelValue="value => updateTheme({ fontColor: value })"
-          />
+          <ColorPicker :modelValue="theme.fontColor" @update:modelValue="value => updateTheme({ fontColor: value })" />
         </template>
         <ColorButton :color="theme.fontColor" />
       </Popover>
@@ -154,10 +119,8 @@
       <div style="width: 40%;">{{ $t('editor.theme.backgroundColor') }}：</div>
       <Popover trigger="click" style="width: 60%;">
         <template #content>
-          <ColorPicker
-            :modelValue="theme.backgroundColor"
-            @update:modelValue="value => updateTheme({ backgroundColor: value })"
-          />
+          <ColorPicker :modelValue="theme.backgroundColor"
+            @update:modelValue="value => updateTheme({ backgroundColor: value })" />
         </template>
         <ColorButton :color="theme.backgroundColor" />
       </Popover>
@@ -166,13 +129,14 @@
       <div style="width: 40%;">{{ $t('editor.theme.themeColors') }}：</div>
       <ColorListButton style="width: 60%;" :colors="theme.themeColors" @click="themeColorsSettingVisible = true" />
     </div>
-    
+
     <template v-if="moreThemeConfigsVisible">
       <div class="row">
         <div style="width: 40%;">{{ $t('editor.element.outline.style') }}：</div>
         <SelectCustom style="width: 60%;">
           <template #options>
-            <div class="option" v-for="item in lineStyleOptions" :key="item" @click="updateTheme({ outline: { ...theme.outline, style: item } })">
+            <div class="option" v-for="item in lineStyleOptions" :key="item"
+              @click="updateTheme({ outline: { ...theme.outline, style: item } })">
               <SVGLine :type="item" />
             </div>
           </template>
@@ -185,63 +149,38 @@
         <div style="width: 40%;">{{ $t('editor.element.outline.color') }}：</div>
         <Popover trigger="click" style="width: 60%;">
           <template #content>
-            <ColorPicker
-              :modelValue="theme.outline.color"
-              @update:modelValue="value => updateTheme({ outline: { ...theme.outline, color: value } })"
-            />
+            <ColorPicker :modelValue="theme.outline.color"
+              @update:modelValue="value => updateTheme({ outline: { ...theme.outline, color: value } })" />
           </template>
           <ColorButton :color="theme.outline.color || '#000'" />
         </Popover>
       </div>
       <div class="row">
         <div style="width: 40%;">{{ $t('editor.element.outline.width') }}：</div>
-        <NumberInput 
-          :value="theme.outline.width || 0" 
-          @update:value="value => updateTheme({ outline: { ...theme.outline, width: value } })" 
-          style="width: 60%;" 
-        />
+        <NumberInput :value="theme.outline.width || 0"
+          @update:value="value => updateTheme({ outline: { ...theme.outline, width: value } })" style="width: 60%;" />
       </div>
       <div class="row" style="height: 30px;">
         <div style="width: 40%;">{{ $t('editor.theme.shadow.horizontal') }}：</div>
-        <Slider 
-          style="width: 60%;"
-          :min="-10" 
-          :max="10" 
-          :step="1" 
-          :value="theme.shadow.h" 
-          @update:value="value => updateTheme({ shadow: { ...theme.shadow, h: value as number } })"
-        />
+        <Slider style="width: 60%;" :min="-10" :max="10" :step="1" :value="theme.shadow.h"
+          @update:value="value => updateTheme({ shadow: { ...theme.shadow, h: value as number } })" />
       </div>
       <div class="row" style="height: 30px;">
         <div style="width: 40%;">{{ $t('editor.theme.shadow.vertical') }}：</div>
-        <Slider
-          style="width: 60%;"
-          :min="-10"
-          :max="10"
-          :step="1"
-          :value="theme.shadow.v"
-          @update:value="value => updateTheme({ shadow: { ...theme.shadow, v: value as number } })"
-        />
+        <Slider style="width: 60%;" :min="-10" :max="10" :step="1" :value="theme.shadow.v"
+          @update:value="value => updateTheme({ shadow: { ...theme.shadow, v: value as number } })" />
       </div>
       <div class="row" style="height: 30px;">
         <div style="width: 40%;">{{ $t('editor.theme.shadow.blur') }}：</div>
-        <Slider
-          style="width: 60%;"
-          :min="1"
-          :max="20"
-          :step="1"
-          :value="theme.shadow.blur"
-          @update:value="value => updateTheme({ shadow: { ...theme.shadow, blur: value as number } })"
-        />
+        <Slider style="width: 60%;" :min="1" :max="20" :step="1" :value="theme.shadow.blur"
+          @update:value="value => updateTheme({ shadow: { ...theme.shadow, blur: value as number } })" />
       </div>
       <div class="row">
         <div style="width: 40%;">{{ $t('editor.theme.shadow.color') }}：</div>
         <Popover trigger="click" style="width: 60%;">
           <template #content>
-            <ColorPicker
-              :modelValue="theme.shadow.color"
-              @update:modelValue="value => updateTheme({ shadow: { ...theme.shadow, color: value } })"
-            />
+            <ColorPicker :modelValue="theme.shadow.color"
+              @update:modelValue="value => updateTheme({ shadow: { ...theme.shadow, color: value } })" />
           </template>
           <ColorButton :color="theme.shadow.color" />
         </Popover>
@@ -249,7 +188,8 @@
     </template>
 
     <div class="row">
-      <Button style="flex: 1;" @click="applyThemeToAllSlides(moreThemeConfigsVisible)">{{ $t('editor.theme.applyAll') }}</Button>
+      <Button style="flex: 1;" @click="applyThemeToAllSlides(moreThemeConfigsVisible)">{{ $t('editor.theme.applyAll')
+        }}</Button>
     </div>
 
     <div class="row">
@@ -260,43 +200,33 @@
 
     <div class="title">{{ $t('editor.theme.preset') }}</div>
     <div class="theme-list">
-      <div 
-        class="theme-item" 
-        v-for="(item, index) in PRESET_THEMES" 
-        :key="index"
-        :style="{
-          backgroundColor: item.background,
-          fontFamily: item.fontname,
-        }"
-      >
+      <div class="theme-item" v-for="(item, index) in PRESET_THEMES" :key="index" :style="{
+        backgroundColor: item.background,
+        fontFamily: item.fontname,
+      }">
         <div class="theme-item-content">
           <div class="text" :style="{ color: item.fontColor }">{{ $t('editor.text.preset.title') }} Aa</div>
           <div class="colors">
-            <div class="color-block" v-for="(color, index) in item.colors" :key="index" :style="{ backgroundColor: color}"></div>
+            <div class="color-block" v-for="(color, index) in item.colors" :key="index"
+              :style="{ backgroundColor: color }">
+            </div>
           </div>
 
           <div class="btns">
             <Button type="primary" size="small" @click="applyPresetTheme(item)">{{ $t('common.apply') }}</Button>
-            <Button type="primary" size="small" style="margin-top: 3px;" @click="applyPresetTheme(item, true)">{{ $t('common.apply') }}{{ $t('common.global') }}</Button>
+            <Button type="primary" size="small" style="margin-top: 3px;" @click="applyPresetTheme(item, true)">{{
+              $t('common.apply') }}{{ $t('common.global') }}</Button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <Modal
-    v-model:visible="themeStylesExtractVisible" 
-    :width="320"
-    @closed="themeStylesExtractVisible = false"
-  >
+  <Modal v-model:visible="themeStylesExtractVisible" :width="320" @closed="themeStylesExtractVisible = false">
     <ThemeStylesExtract @close="themeStylesExtractVisible = false" />
   </Modal>
 
-  <Modal
-    v-model:visible="themeColorsSettingVisible" 
-    :width="310"
-    @closed="themeColorsSettingVisible = false"
-  >
+  <Modal v-model:visible="themeColorsSettingVisible" :width="310" @closed="themeColorsSettingVisible = false">
     <ThemeColorsSetting @close="themeColorsSettingVisible = false" />
   </Modal>
 </template>
@@ -306,7 +236,7 @@ import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useSlidesStore } from '@/store'
 import api from "@/services"
-import type { 
+import type {
   Gradient,
   GradientType,
   SlideBackground,
@@ -466,7 +396,7 @@ const updateViewportRatio = (value: number) => {
 const toFixed = (num: number) => {
   if (num % 1 !== 0) {
     return parseFloat(num.toFixed(1))
-  } 
+  }
   return Math.floor(num)
 }
 </script>
@@ -475,12 +405,14 @@ const toFixed = (num: number) => {
 .slide-design-panel {
   user-select: none;
 }
+
 .row {
   width: 100%;
   display: flex;
   align-items: center;
   margin-bottom: 10px;
 }
+
 .title {
   display: flex;
   justify-content: space-between;
@@ -495,9 +427,11 @@ const toFixed = (num: number) => {
     }
   }
 }
+
 .background-image-wrapper {
   margin-bottom: 10px;
 }
+
 .background-image {
   height: 0;
   padding-bottom: 56.25%;
@@ -523,6 +457,7 @@ const toFixed = (num: number) => {
     cursor: pointer;
   }
 }
+
 .canvas-size {
   width: 100%;
   color: #888;
@@ -533,6 +468,7 @@ const toFixed = (num: number) => {
 .theme-list {
   @include flex-grid-layout();
 }
+
 .theme-item {
   @include flex-grid-layout-children(2, 48%);
 
@@ -555,9 +491,11 @@ const toFixed = (num: number) => {
   .text {
     font-size: 16px;
   }
+
   .colors {
     display: flex;
   }
+
   .color-block {
     margin-top: 8px;
     width: 12px;
@@ -581,6 +519,7 @@ const toFixed = (num: number) => {
     transition: opacity $transitionDelay;
   }
 }
+
 .option {
   height: 32px;
   padding: 0 5px;

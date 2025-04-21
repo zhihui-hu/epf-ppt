@@ -165,13 +165,14 @@ const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
     const dataParams = JSON.parse((params.get('data')))
+    if (!dataParams) return
     const lang = params.get('lang')
     locale.value = lang
     report.value = dataParams
     console.log("report===========", report.value)
     console.log("report.value.report===========", report.value.report.slides)
     console.log("report.value.reportUs===========", report.value.reportUs.slides)
-    setCurrentPPT(lang) 
+    setCurrentPPT(lang)
   } catch (error) {
     console.log(error)
   }

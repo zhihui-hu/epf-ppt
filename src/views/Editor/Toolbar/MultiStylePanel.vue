@@ -58,7 +58,10 @@
         search
         :searchLabel="t('editor.text.font.search')"
         @update:value="value => updateFontStyle('fontname', value as string)"
-        :options="FONTS"
+        :options="FONTS.map(font => ({
+          label: t(`editor.fonts.${font.label}`),
+          value: font.value
+        }))"
       >
         <template #icon>
           <IconFontSize />
