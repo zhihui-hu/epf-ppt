@@ -166,6 +166,7 @@ const handleSaveReport = async () => {
   exporting.value = true
   try {
     // 保存当前状态到report对象
+    debugger
     const json = JSON.parse(JSON.stringify(currentJSON.value))
     if (locale.value === 'zh-CN') {
       report.value.report = json

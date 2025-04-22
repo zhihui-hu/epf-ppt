@@ -44,6 +44,7 @@ const writeContent = (doc: Document, printNode: HTMLElement, size: PageSize) => 
         html, body {
           height: auto;
           overflow: auto;
+          margin: 0;
         }
         @media print {
           @page {
@@ -55,7 +56,6 @@ const writeContent = (doc: Document, printNode: HTMLElement, size: PageSize) => 
     </head>
   `
   const body = '<body>' + printNode.innerHTML + '</body>'
-
   doc.open()
   doc.write(`
     ${docType}
@@ -68,7 +68,7 @@ const writeContent = (doc: Document, printNode: HTMLElement, size: PageSize) => 
 }
 
 
-export const print = (printNode: HTMLElement, size: PageSize) => {
+export const print = (printNode: HTMLElement, size: PageSize, title: string = "") => {
   const iframe = createIframe()
   const iframeContentWindow = iframe.contentWindow
 
@@ -79,11 +79,20 @@ export const print = (printNode: HTMLElement, size: PageSize) => {
     iframeContentWindow.focus()
     iframeContentWindow.print()
   }
-
+  const docTitle =  window.parent.document.title 
+  if (title) {
+    iframe.contentDocument.title = title
+    try {
+      window.parent.document.title = title
+    } catch (error) {
+      console.log(error)
+    }
+  }
   const handleAfterprint = () => {
     iframe.removeEventListener('load', handleLoadIframe)
     iframeContentWindow.removeEventListener('afterprint', handleAfterprint)
     document.body.removeChild(iframe)
+    window.parent.document.title = docTitle
   }
 
   iframe.addEventListener('load', handleLoadIframe)
