@@ -254,7 +254,7 @@ async function inlineBackgrounds(element: HTMLElement) {
       const tmp = document.createElement('canvas');
       tmp.width = img.width; tmp.height = img.height;
       tmp.getContext('2d')?.drawImage(img, 0, 0);
-      el.style.backgroundImage = `url(${tmp.toDataURL()})`;
+      (el as HTMLElement).style.backgroundImage = `url(${tmp.toDataURL()})`;
     }
   }));
 }
