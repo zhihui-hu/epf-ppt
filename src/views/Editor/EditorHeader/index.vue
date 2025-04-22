@@ -164,7 +164,8 @@ const currentJSON = computed(() => {
 const init = () => {
   const params = new URLSearchParams(window.location.search)
   try {
-    const dataParams = JSON.parse((params.get('data')))
+
+    const dataParams = JSON.parse(decodeURIComponent(params.get('data')))
     if (!dataParams) return
     const lang = params.get('lang')
     locale.value = lang

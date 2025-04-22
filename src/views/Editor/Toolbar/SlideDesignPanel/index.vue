@@ -268,6 +268,9 @@ import SelectCustom from '@/components/SelectCustom.vue'
 import NumberInput from '@/components/NumberInput.vue'
 import Modal from '@/components/Modal.vue'
 import GradientBar from '@/components/GradientBar.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const slidesStore = useSlidesStore()
 const { slides, currentSlide, slideIndex, viewportRatio, viewportSize, theme } = storeToRefs(slidesStore)

@@ -156,7 +156,7 @@ async function processThumbnail(
 
     // 使用html2canvas转换
     const canvas = await html2canvas(clonedThumbnail, {
-      scale: 2, // 提高清晰度
+      scale: 1.2, // 提高清晰度
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
@@ -203,6 +203,7 @@ export const generatePDF = async (
     // 处理每个thumbnail
     for (let i = 0; i < thumbnails.length; i++) {
       const thumbnail = thumbnails[i] as HTMLElement
+      await inlineBackgrounds(thumbnail)
       const canvas = await processThumbnail(thumbnail, pageSize)
 
       // 如果不是第一页，添加新页
@@ -237,4 +238,23 @@ function getBase64Image(img: HTMLImageElement) {
   ctx?.drawImage(img, 0, 0)
 
   return canvas.toDataURL('image/png')
+}
+// 解决背景跨域问题
+async function inlineBackgrounds(element: HTMLElement) {
+  const nodes = element.querySelectorAll('*');
+  await Promise.all(Array.from(nodes).map(async el => {
+    const bg = getComputedStyle(el).backgroundImage;
+    const urlMatch = bg.match(/url\(["']?(.*?)["']?\)/);
+    if (urlMatch) {
+      const url = urlMatch[1].replace(/^(https?:)?\/\//, 'https://');
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = url + '?t=' + Date.now();
+      await img.decode();
+      const tmp = document.createElement('canvas');
+      tmp.width = img.width; tmp.height = img.height;
+      tmp.getContext('2d')?.drawImage(img, 0, 0);
+      el.style.backgroundImage = `url(${tmp.toDataURL()})`;
+    }
+  }));
 }

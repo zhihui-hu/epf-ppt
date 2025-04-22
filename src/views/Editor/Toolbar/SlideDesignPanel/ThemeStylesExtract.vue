@@ -100,8 +100,7 @@ const fontMap = ref<{ [key: string]: string }>({})
 onMounted(() => {
   const map: { [key: string]: string } = {}
   for (const item of FONTS) {
-    map[item.value] = item.label
-    
+    map[item.value] = t(`editor.fonts.${item.label}`)
   }
   fontMap.value = map
 })
