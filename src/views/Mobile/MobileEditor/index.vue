@@ -34,7 +34,6 @@
         </div>
       </div>
     </div>
-
     <SlideToolbar />
     <ElementToolbar v-if="handleElement" />
   </div>
@@ -58,6 +57,7 @@ import MobileOperate from './MobileOperate.vue'
 import SlideToolbar from './SlideToolbar.vue'
 import ElementToolbar from './ElementToolbar.vue'
 import Header from './Header.vue'
+import useImport from '@/hooks/useImport'
 
 defineProps<{
   changeMode: (mode: Mode) => void
@@ -67,6 +67,7 @@ const slidesStore = useSlidesStore()
 const mainStore = useMainStore()
 const { slideIndex, currentSlide, viewportRatio, viewportSize } = storeToRefs(slidesStore)
 const { activeElementIdList, handleElement } = storeToRefs(mainStore)
+const { importSpecificFile, importPPTXFile, exporting } = useImport()
 
 const contentRef = ref<HTMLElement>()
 const viewportRef = ref<HTMLElement>()

@@ -91,25 +91,15 @@ const init = () => {
     console.log("中文===========", report.value.report.slides)
     console.log("英文===========", report.value.reportUs.slides)
     setCurrentPPT(lang!)
-    document.addEventListener('UniAppJSBridgeReady', function () {
-
+    uni.getEnv(function (res) {
+      console.log('当前环境：' + JSON.stringify(res));
+      env.value = res
+    });
+    window.addEventListener('UniAppJSBridgeReady', function () {
       uni.getEnv(function (res) {
         console.log('当前环境：' + JSON.stringify(res));
         env.value = res
       });
-      // #ifdef H5
-      window.parent.postMessage({
-        type: "hello",
-        message: 'message'
-      }, '*');
-      // #endif
-      // #ifdef APP-PLUS
-      uni.postMessage({
-        data: {
-          action: 'message'
-        }
-      });
-      // #endif
     })
   } catch (error) {
     console.log(error)
@@ -165,7 +155,6 @@ const handleSaveReport = async () => {
   exporting.value = true
   try {
     // 保存当前状态到report对象
-    debugger
     const json = JSON.parse(JSON.stringify(currentJSON.value))
     if (locale.value === 'zh-CN') {
       report.value.report = json
@@ -206,7 +195,7 @@ const handleSaveReport = async () => {
     formData.append("files", zhFile);
     formData.append("files", enFile);
     const uploadRes = await api.batchUpload(formData);
-    console.log(JSON.stringify(uploadRes.data))
+    console.log(JSON.stringify(uploadRes))
     const message = uploadRes.data.map((it: any, index: number) => ({
       ...it,
       lang: index === 0 ? 'zh-CN' : 'en-US',

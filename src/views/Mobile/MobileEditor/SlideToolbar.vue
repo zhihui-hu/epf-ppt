@@ -107,7 +107,7 @@ const handleInputMark = (e: Event) => {
   box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  position: relative;
+  // position: relative;
   z-index: 2;
 }
 .remark {
