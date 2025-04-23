@@ -104,12 +104,11 @@ const init = () => {
       }, '*');
       // #endif
       // #ifdef APP-PLUS
-      // console.log('postMessage')
-      // uni.postMessage({
-      //   data: {
-      //     action: 'message'
-      //   }
-      // });
+      uni.postMessage({
+        data: {
+          action: 'message'
+        }
+      });
       // #endif
     })
   } catch (error) {
