@@ -91,16 +91,19 @@ const init = () => {
     console.log("中文===========", report.value.report.slides)
     console.log("英文===========", report.value.reportUs.slides)
     setCurrentPPT(lang!)
-    uni.getEnv(function (res) {
-      console.log('当前环境：' + JSON.stringify(res));
-      env.value = res
-    });
-    window.addEventListener('UniAppJSBridgeReady', function () {
+    if (uni) {
       uni.getEnv(function (res) {
         console.log('当前环境：' + JSON.stringify(res));
         env.value = res
       });
-    })
+    } else {
+      window.addEventListener('UniAppJSBridgeReady', function () {
+        uni.getEnv(function (res) {
+          console.log('当前环境：' + JSON.stringify(res));
+          env.value = res
+        });
+      })
+    }
   } catch (error) {
     console.log(error)
   }
@@ -195,6 +198,10 @@ const handleSaveReport = async () => {
     formData.append("files", zhFile);
     formData.append("files", enFile);
     const uploadRes = await api.batchUpload(formData);
+    if (uploadRes.code === 401) {
+      postMessage('_ppt_logout', '_ppt_logout');
+      return
+    }
     console.log(JSON.stringify(uploadRes))
     const message = uploadRes.data.map((it: any, index: number) => ({
       ...it,
