@@ -136,12 +136,14 @@ const handleChangePPT = (type: string) => {
   setCurrentPPT(type)
 }
 const postMessage = (type: string, message: string) => {
-  if (env.value.h5) {
-    window.parent.postMessage({
-      type: type,
-      message: message
-    }, '*')
-  } else if (env.value.plus) {
+  // if (env.value.h5) {
+  //   window.parent.postMessage({
+  //     type: type,
+  //     message: message
+  //   }, '*')
+  // } else if (env.value.plus) {
+  // 我真的服气了 android环境居然是 h5 就这样吧 两个都发送
+  if (uni) {
     uni.postMessage({
       data: {
         type: type,
@@ -149,6 +151,12 @@ const postMessage = (type: string, message: string) => {
       }
     });
   }
+  window.parent.postMessage({
+    type: type,
+    message: message
+  }, '*')
+
+  // }
 }
 const handleBack = () => {
   postMessage('_ppt_back', 'back');

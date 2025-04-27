@@ -4,6 +4,6 @@ $fonts: 'SourceHanSans', 'SourceHanSerif', 'FangZhengHeiTi', 'FangZhengKaiTi', '
   @font-face {
     font-display: swap;
     font-family: $font;
-    src: url('http://qutke.oss-cn-huhehaote.aliyuncs.com/efp/font/#{$font}.woff2') format('woff2');
+    src: url('https://qutke.oss-cn-huhehaote.aliyuncs.com/efp/font/#{$font}.woff2') format('woff2');
   }
 }
