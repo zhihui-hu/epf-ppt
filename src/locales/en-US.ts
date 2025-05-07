@@ -636,6 +636,7 @@ export default {
     toolbar: {
       style: 'Style',
       position: 'Position',
+      symbol: 'Symbol',
       animation: 'Animation',
       design: 'Design',
       transition: 'Transition',
