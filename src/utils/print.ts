@@ -165,7 +165,7 @@ async function processThumbnail(
 
     // 使用html2canvas转换
     const canvas = await html2canvas(clonedThumbnail, {
-      scale: 1.2, // 提高清晰度
+      scale: 1, // 提高清晰度
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
